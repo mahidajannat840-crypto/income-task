@@ -312,13 +312,35 @@
         <div class="panel-card p-4 bg-brand-soft/70 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-extrabold text-brand uppercase">ADMIN SITE</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">কাজ অ্যাড, প্রমাণ অনুমোদন ও উত্তোলন নিয়ন্ত্রণ</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">মেম্বার তালিকা, কাজ অনুমোদন, নতুন কাজ ও উত্তোলন নিয়ন্ত্রণ</h2>
           </div>
-          <button type="button" onclick="lockAdminSite()" class="px-3 py-1.5 rounded-xl border border-red-200 bg-white text-red-600 text-xs font-bold">
-            Lock Admin
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="addNewMemberRecord()" class="px-3 py-1.5 rounded-xl bg-white border border-orange-200 text-slate-800 text-xs font-bold">
+              + নতুন মেম্বার
+            </button>
+            <button type="button" onclick="lockAdminSite()" class="px-3 py-1.5 rounded-xl border border-red-200 bg-white text-red-600 text-xs font-bold">
+              Lock Admin
+            </button>
+          </div>
         </div>
 
+        <!-- 1. Members List & Balance -->
+        <div class="panel-card p-5 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">মেম্বারদের তালিকা</h3>
+            <input id="admMemberSearch" type="text" oninput="renderAll()" placeholder="মেম্বার নাম বা ID খুঁজুন..."
+              class="w-full sm:w-56 rounded-xl border border-orange-200 bg-brand-soft/40 px-3 py-1.5 text-xs font-semibold focus:border-brand focus:bg-white focus:outline-none" />
+          </div>
+          <div id="admMembersList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 2. Member Task Proofs (See what each member did & approve) -->
+        <div class="panel-card p-5 space-y-2.5 text-xs">
+          <h3 class="text-sm font-extrabold text-slate-900">মেম্বারদের কাজের প্রমাণ দেখুন ও Approve করুন</h3>
+          <div id="admProofsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 3. Add New Task -->
         <form onsubmit="adminCreateTask(event)" class="panel-card p-5 space-y-3 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">নতুন কাজ যুক্ত করুন</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -360,19 +382,16 @@
           <button type="submit" class="btn-orange px-5 py-2.5 rounded-xl font-extrabold">কাজ প্রকাশ করুন</button>
         </form>
 
+        <!-- 4. Withdrawals Mark Paid / Reject -->
         <div class="panel-card p-5 space-y-2.5 text-xs">
-          <h3 class="text-sm font-extrabold text-slate-900">কাজের প্রমাণ অনুমোদন</h3>
-          <div id="admProofsList" class="space-y-2"></div>
+          <h3 class="text-sm font-extrabold text-slate-900">উত্তোলন রিকোয়েস্ট (Mark Paid / Reject)</h3>
+          <div id="admWithdrawalsList" class="space-y-2.5"></div>
         </div>
 
-        <div class="panel-card p-5 space-y-2.5 text-xs">
-          <h3 class="text-sm font-extrabold text-slate-900">উত্তোলন রিকোয়েস্ট ম্যানেজমেন্ট</h3>
-          <div id="admWithdrawalsList" class="space-y-2"></div>
-        </div>
-
+        <!-- 5. All Published Tasks -->
         <div class="panel-card p-5 space-y-2.5 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">সব প্রকাশিত কাজ</h3>
-          <div id="admTasksList" class="space-y-2"></div>
+          <div id="admTasksList" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -397,8 +416,8 @@
           <input id="proofFileInput" type="file" accept="image/*" required class="w-full rounded-xl border border-slate-200 p-2" />
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">প্রোফাইল লিংক বা নোট</label>
-          <input id="proofNoteInput" type="text" placeholder="আপনার প্রোফাইল ইউজারনেম বা লিংক"
+          <label class="block font-bold text-slate-700 mb-1">আপনি কী কাজ করেছেন (প্রোফাইল লিংক / ইউজারনেম / নোট)</label>
+          <input id="proofNoteInput" type="text" required placeholder="যেমন: @my_id দিয়ে Follow ও Like করেছি"
             class="w-full rounded-xl border border-slate-200 px-3 py-2" />
         </div>
         <button type="submit" class="btn-orange w-full py-2.5 rounded-xl text-sm font-extrabold">প্রমাণ জমা দিন</button>
@@ -429,8 +448,8 @@
   </nav>
 
   <script>
-    const DB_KEY = 'income_tasks_panel_v3';
-    const ADMIN_AUTH_KEY = 'income_tasks_admin_unlocked_v3';
+    const DB_KEY = 'income_tasks_panel_v4';
+    const ADMIN_AUTH_KEY = 'income_tasks_admin_unlocked_v4';
 
     const PLATFORMS = [
       { id: 'ALL', label: 'ALL', color: '#FF6B00', svg: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="900" fill="currentColor">ALL</text>` },
@@ -453,16 +472,29 @@
         try { return JSON.parse(raw); } catch (e) {}
       }
       const seeded = {
-        user: {
-          id: 'IT-1001',
-          fullName: 'Member User',
-          username: 'member_user',
-          availableBalance: 0,
-          pendingBalance: 0,
-          reservedBalance: 0,
-          totalWithdrawn: 0,
-          completedTasks: 0
-        },
+        activeMemberId: 'IT-1001',
+        members: [
+          {
+            id: 'IT-1001',
+            fullName: 'Member User',
+            username: 'member_user',
+            availableBalance: 0,
+            pendingBalance: 0,
+            reservedBalance: 0,
+            totalWithdrawn: 0,
+            completedTasks: 0
+          },
+          {
+            id: 'IT-1002',
+            fullName: 'Rafi Ahmed',
+            username: 'rafi_ahmed',
+            availableBalance: 25,
+            pendingBalance: 0,
+            reservedBalance: 0,
+            totalWithdrawn: 0,
+            completedTasks: 2
+          }
+        ],
         tasks: [
           { id: 101, platform: 'Instagram', title: 'Instagram Page Follow & Like', reward: 12, link: 'https://instagram.com', desc: 'পেজ ফলো করে সাম্প্রতিক পোস্টে লাইক দিন।' },
           { id: 102, platform: 'Facebook', title: 'Facebook Post Like & Comment', reward: 10, link: 'https://facebook.com', desc: 'পোস্টে লাইক দিয়ে সুন্দর একটি কমেন্ট করুন।' },
@@ -484,6 +516,10 @@
 
     function saveDB(db) {
       localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getActiveMember(db) {
+      return db.members.find((m) => m.id === db.activeMemberId) || db.members[0];
     }
 
     function toast(msg, isErr = false) {
@@ -559,12 +595,13 @@
     function submitProofForm(e) {
       e.preventDefault();
       const db = getDB();
+      const u = getActiveMember(db);
       const taskId = Number(document.getElementById('proofModalTaskId').value);
       const task = db.tasks.find((t) => t.id === taskId);
       const file = document.getElementById('proofFileInput').files[0];
-      if (!task || !file) return;
+      if (!task || !file || !u) return;
 
-      if (db.proofs.some((p) => p.taskId === task.id && p.status !== 'rejected')) {
+      if (db.proofs.some((p) => p.taskId === task.id && p.memberId === u.id && p.status !== 'rejected')) {
         closeProofModal();
         return toast('এই কাজের প্রমাণ আগেই জমা দিয়েছেন', true);
       }
@@ -574,8 +611,12 @@
         db.proofs.unshift({
           id: Date.now(),
           taskId: task.id,
+          memberId: u.id,
+          memberName: u.fullName,
+          memberUsername: u.username,
           platform: task.platform,
           title: task.title,
+          taskDesc: task.desc,
           reward: Number(task.reward),
           note: document.getElementById('proofNoteInput').value.trim(),
           imgData: reader.result,
@@ -583,7 +624,7 @@
           credited: false,
           time: new Date().toLocaleString()
         });
-        db.user.pendingBalance = Number(db.user.pendingBalance || 0) + Number(task.reward);
+        u.pendingBalance = Number(u.pendingBalance || 0) + Number(task.reward);
         saveDB(db);
         closeProofModal();
         toast('প্রমাণ জমা হয়েছে (Pending)');
@@ -611,18 +652,22 @@
     function handleWithdrawalSubmit(e) {
       e.preventDefault();
       const db = getDB();
+      const u = getActiveMember(db);
       const amount = Number(document.getElementById('wdAmountInput').value);
       const method = document.getElementById('wdMethodInput').value;
       const account = document.getElementById('wdAccountInput').value.trim();
 
       if (!amount || !method) return toast('পরিমাণ ও পেমেন্ট মেথড নির্বাচন করুন', true);
-      if (Number(db.user.availableBalance || 0) < amount) return toast('পর্যাপ্ত Available Balance নেই', true);
+      if (Number(u.availableBalance || 0) < amount) return toast('পর্যাপ্ত Available Balance নেই', true);
 
-      db.user.availableBalance = Number(db.user.availableBalance) - amount;
-      db.user.reservedBalance = Number(db.user.reservedBalance || 0) + amount;
+      u.availableBalance = Number(u.availableBalance) - amount;
+      u.reservedBalance = Number(u.reservedBalance || 0) + amount;
 
       db.withdrawals.unshift({
         id: Date.now(),
+        memberId: u.id,
+        memberName: u.fullName,
+        memberUsername: u.username,
         amount,
         method,
         account,
@@ -632,6 +677,7 @@
 
       db.transactions.unshift({
         id: Date.now() + 1,
+        memberId: u.id,
         desc: `Withdrawal Request (${method} - ${account})`,
         amount: -amount,
         time: new Date().toLocaleString()
@@ -648,8 +694,9 @@
     function saveProfileInfo(e) {
       e.preventDefault();
       const db = getDB();
-      db.user.fullName = document.getElementById('profNameInput').value.trim();
-      db.user.username = document.getElementById('profUsernameInput').value.trim();
+      const u = getActiveMember(db);
+      u.fullName = document.getElementById('profNameInput').value.trim();
+      u.username = document.getElementById('profUsernameInput').value.trim();
       saveDB(db);
       toast('প্রোফাইল আপডেট হয়েছে');
       renderAll();
@@ -683,6 +730,41 @@
       openAdminGate();
     }
 
+    function addNewMemberRecord() {
+      const db = getDB();
+      const nextNum = 1001 + db.members.length;
+      db.members.push({
+        id: `IT-${nextNum}`,
+        fullName: `Member ${nextNum}`,
+        username: `user_${nextNum}`,
+        availableBalance: 0,
+        pendingBalance: 0,
+        reservedBalance: 0,
+        totalWithdrawn: 0,
+        completedTasks: 0
+      });
+      saveDB(db);
+      toast(`নতুন মেম্বার IT-${nextNum} যুক্ত হয়েছে`);
+      renderAll();
+    }
+
+    function adjustMemberBalance(memberId, delta) {
+      const db = getDB();
+      const m = db.members.find((x) => x.id === memberId);
+      if (!m) return;
+      m.availableBalance = Math.max(0, Number(m.availableBalance || 0) + Number(delta));
+      db.transactions.unshift({
+        id: Date.now(),
+        memberId: m.id,
+        desc: delta >= 0 ? `Admin Added Balance (+৳${delta})` : `Admin Deducted Balance (-৳${Math.abs(delta)})`,
+        amount: Number(delta),
+        time: new Date().toLocaleString()
+      });
+      saveDB(db);
+      toast(`${m.fullName}-এর টাকা আপডেট হয়েছে`);
+      renderAll();
+    }
+
     function adminCreateTask(e) {
       e.preventDefault();
       const db = getDB();
@@ -712,22 +794,25 @@
       const db = getDB();
       const pr = db.proofs.find((p) => p.id === proofId);
       if (!pr || pr.status !== 'pending') return;
+      const m = db.members.find((x) => x.id === pr.memberId) || getActiveMember(db);
+
       pr.status = status;
-      db.user.pendingBalance = Math.max(0, Number(db.user.pendingBalance || 0) - Number(pr.reward || 0));
+      m.pendingBalance = Math.max(0, Number(m.pendingBalance || 0) - Number(pr.reward || 0));
 
       if (status === 'approved' && !pr.credited) {
         pr.credited = true;
-        db.user.availableBalance = Number(db.user.availableBalance || 0) + Number(pr.reward || 0);
-        db.user.completedTasks = Number(db.user.completedTasks || 0) + 1;
+        m.availableBalance = Number(m.availableBalance || 0) + Number(pr.reward || 0);
+        m.completedTasks = Number(m.completedTasks || 0) + 1;
         db.transactions.unshift({
           id: Date.now(),
-          desc: `Approved Task: ${pr.title}`,
+          memberId: m.id,
+          desc: `Approved Task [${pr.platform}]: ${pr.title}`,
           amount: Number(pr.reward || 0),
           time: new Date().toLocaleString()
         });
       }
       saveDB(db);
-      toast(`প্রমাণ ${status}`);
+      toast(`কাজ ${status} হয়েছে`);
       renderAll();
     }
 
@@ -735,13 +820,15 @@
       const db = getDB();
       const wd = db.withdrawals.find((w) => w.id === wdId);
       if (!wd || wd.status !== 'pending') return;
+      const m = db.members.find((x) => x.id === wd.memberId) || getActiveMember(db);
+
       wd.status = status;
-      db.user.reservedBalance = Math.max(0, Number(db.user.reservedBalance || 0) - Number(wd.amount || 0));
+      m.reservedBalance = Math.max(0, Number(m.reservedBalance || 0) - Number(wd.amount || 0));
 
       if (status === 'paid') {
-        db.user.totalWithdrawn = Number(db.user.totalWithdrawn || 0) + Number(wd.amount || 0);
+        m.totalWithdrawn = Number(m.totalWithdrawn || 0) + Number(wd.amount || 0);
       } else if (status === 'rejected') {
-        db.user.availableBalance = Number(db.user.availableBalance || 0) + Number(wd.amount || 0);
+        m.availableBalance = Number(m.availableBalance || 0) + Number(wd.amount || 0);
       }
       saveDB(db);
       toast(`উত্তোলন ${status}`);
@@ -750,8 +837,11 @@
 
     function renderAll() {
       const db = getDB();
-      const u = db.user;
-      const pendingProofs = db.proofs.filter((p) => p.status === 'pending');
+      const u = getActiveMember(db);
+      const myProofs = db.proofs.filter((p) => p.memberId === u.id);
+      const myWithdrawals = db.withdrawals.filter((w) => w.memberId === u.id);
+      const myTransactions = db.transactions.filter((t) => t.memberId === u.id);
+      const pendingProofs = myProofs.filter((p) => p.status === 'pending');
 
       document.getElementById('topBalanceBadge').textContent = `৳${Number(u.availableBalance || 0).toFixed(2)}`;
       document.getElementById('homeNewStatus').textContent = `${pendingProofs.length} Pending`;
@@ -784,7 +874,7 @@
 
       document.getElementById('homeTasksList').innerHTML = filteredTasks.length
         ? filteredTasks.map((t) => {
-          const existingProof = db.proofs.find((p) => p.taskId === t.id && p.status !== 'rejected');
+          const existingProof = myProofs.find((p) => p.taskId === t.id && p.status !== 'rejected');
           return `
             <div class="panel-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div class="space-y-1">
@@ -814,8 +904,8 @@
       document.getElementById('balReservedText').textContent = `৳${Number(u.reservedBalance || 0).toFixed(2)}`;
       document.getElementById('wdAvailBadge').textContent = `Available: ৳${Number(u.availableBalance || 0).toFixed(2)}`;
 
-      document.getElementById('balanceTxList').innerHTML = db.transactions.length
-        ? db.transactions.map((tx) => `
+      document.getElementById('balanceTxList').innerHTML = myTransactions.length
+        ? myTransactions.map((tx) => `
           <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between">
             <div>
               <p class="font-bold text-slate-800">${tx.desc}</p>
@@ -828,8 +918,8 @@
         `).join('')
         : '<p class="text-slate-400">কোনো লেনদেন নেই।</p>';
 
-      document.getElementById('wdHistoryBox').innerHTML = db.withdrawals.length
-        ? db.withdrawals.map((w) => `
+      document.getElementById('wdHistoryBox').innerHTML = myWithdrawals.length
+        ? myWithdrawals.map((w) => `
           <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between">
             <div>
               <p class="font-extrabold text-slate-900">৳${Number(w.amount).toFixed(2)} • ${w.method} (${w.account})</p>
@@ -845,8 +935,8 @@
       document.getElementById('profNameInput').value = u.fullName;
       document.getElementById('profUsernameInput').value = u.username;
 
-      document.getElementById('profileProofsBox').innerHTML = db.proofs.length
-        ? db.proofs.map((p) => `
+      document.getElementById('profileProofsBox').innerHTML = myProofs.length
+        ? myProofs.map((p) => `
           <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between">
             <div>
               <p class="font-extrabold text-slate-900">[${p.platform}] ${p.title} — <span class="text-brand">৳${Number(p.reward).toFixed(2)}</span></p>
@@ -857,30 +947,67 @@
         `).join('')
         : '<p class="text-slate-400">কোনো প্রমাণ জমা দেওয়া হয়নি।</p>';
 
-      document.getElementById('admProofsList').innerHTML = db.proofs.length
-        ? db.proofs.map((p) => `
+      // Admin: Members List
+      const q = (document.getElementById('admMemberSearch')?.value || '').trim().toLowerCase();
+      const visibleMembers = q
+        ? db.members.filter((m) =>
+            String(m.id).toLowerCase().includes(q) ||
+            String(m.fullName).toLowerCase().includes(q) ||
+            String(m.username).toLowerCase().includes(q)
+          )
+        : db.members;
+
+      document.getElementById('admMembersList').innerHTML = visibleMembers.length
+        ? visibleMembers.map((m) => `
           <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="font-extrabold text-slate-900">[${p.platform}] ${p.title} — <span class="text-brand">৳${Number(p.reward).toFixed(2)}</span></p>
-              <p class="text-slate-500">Status: <b>${p.status}</b> ${p.note ? `• Note: ${p.note}` : ''}</p>
-              ${p.imgData ? `<a href="${p.imgData}" target="_blank" class="text-brand font-bold underline">Screenshot দেখুন ↗</a>` : ''}
+              <p class="font-extrabold text-slate-900">${m.fullName} <span class="text-brand">(${m.id} • @${m.username})</span></p>
+              <p class="text-slate-600">
+                Available: <b class="text-brand">৳${Number(m.availableBalance || 0).toFixed(2)}</b> •
+                Completed Tasks: <b>${Number(m.completedTasks || 0)}</b> •
+                Withdrawn: <b>৳${Number(m.totalWithdrawn || 0).toFixed(2)}</b>
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustMemberBalance('${m.id}', 10)" class="btn-orange px-2.5 py-1 rounded-lg font-bold">+৳10</button>
+              <button type="button" onclick="adjustMemberBalance('${m.id}', -10)" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 font-bold">-৳10</button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো মেম্বার পাওয়া যায়নি।</p>';
+
+      // Admin: Member Task Proofs (Detailed view of what member did)
+      document.getElementById('admProofsList').innerHTML = db.proofs.length
+        ? db.proofs.map((p) => `
+          <div class="p-3.5 rounded-xl border border-orange-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p class="font-extrabold text-slate-900">
+                মেম্বার: <span class="text-brand">${p.memberName} (${p.memberId} • @${p.memberUsername})</span>
+              </p>
+              <p class="font-bold text-slate-800">
+                কাজ: [${p.platform}] ${p.title} — রিওয়ার্ড: <span class="text-brand">৳${Number(p.reward).toFixed(2)}</span>
+              </p>
+              <p class="text-slate-600">কাজের বিবরণ/নোট: <b>${p.note || 'কোনো নোট নেই'}</b></p>
+              <p class="text-[11px] text-slate-400">সময়: ${p.time} • স্ট্যাটাস: <b class="uppercase text-brand">${p.status}</b></p>
+              ${p.imgData ? `<a href="${p.imgData}" target="_blank" class="inline-block text-brand font-bold underline">স্ক্রিনশট প্রমাণ দেখুন ↗</a>` : ''}
             </div>
             ${p.status === 'pending' ? `
-              <div class="flex gap-1.5">
-                <button type="button" onclick="adminReviewProof(${p.id}, 'approved')" class="btn-orange px-3 py-1.5 rounded-lg font-bold">Approve</button>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" onclick="adminReviewProof(${p.id}, 'approved')" class="btn-orange px-3.5 py-1.5 rounded-lg font-bold">Approve (+৳${Number(p.reward)})</button>
                 <button type="button" onclick="adminReviewProof(${p.id}, 'rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Reject</button>
               </div>
             ` : ''}
           </div>
         `).join('')
-        : '<p class="text-slate-400">কোনো প্রমাণ নেই।</p>';
+        : '<p class="text-slate-400">কোনো মেম্বার এখনো কাজের প্রমাণ জমা দেয়নি।</p>';
 
+      // Admin: Withdrawals
       document.getElementById('admWithdrawalsList').innerHTML = db.withdrawals.length
         ? db.withdrawals.map((w) => `
           <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="font-extrabold text-slate-900">৳${Number(w.amount).toFixed(2)} • ${w.method} (${w.account})</p>
-              <p class="text-slate-500">Status: <b>${w.status}</b> • ${w.time}</p>
+              <p class="font-extrabold text-slate-900">${w.memberName} (${w.memberId}) — <span class="text-brand">৳${Number(w.amount).toFixed(2)}</span></p>
+              <p class="text-slate-600">${w.method} (${w.account}) • Status: <b class="uppercase">${w.status}</b> • ${w.time}</p>
             </div>
             ${w.status === 'pending' ? `
               <div class="flex gap-1.5">
@@ -892,6 +1019,7 @@
         `).join('')
         : '<p class="text-slate-400">কোনো উত্তোলন রিকোয়েস্ট নেই।</p>';
 
+      // Admin: Tasks
       document.getElementById('admTasksList').innerHTML = db.tasks.length
         ? db.tasks.map((t) => `
           <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between gap-2">
@@ -908,4 +1036,4 @@
     renderAll();
   </script>
 </body>
-  </html>
+</html>
