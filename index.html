@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47721">
+<title>INCOME TASKS</title>
+<style>
+:root{--orange:#f47721;--orange2:#ff963f;--bg:#fff8f2;--ink:#24262b;--muted:#727784;--line:#f0e1d6;--green:#15945b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+button,a{font:inherit}a{text-decoration:none;color:inherit}.container{width:min(1080px,calc(100% - 28px));margin:auto}
+header{background:linear-gradient(120deg,var(--orange),var(--orange2));color:white;padding:15px 0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px}.logo{width:43px;height:43px;border-radius:13px;background:white;color:var(--orange);display:grid;place-items:center;font-weight:950}
+.menu{background:#ffffff24;color:white;border:1px solid #ffffff70;border-radius:10px;padding:8px 13px}
+.hero{padding:29px 0 5px}.hero small{opacity:.9;font-weight:650}.hero h1{font-size:clamp(28px,6vw,43px);line-height:1.2;margin:9px 0}.hero p{line-height:1.8;margin:0;max-width:680px;color:#fff7f0}
+main{padding:22px 0 45px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 7px 22px #69320c0a}
+.balance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.metric span{font-size:13px;color:var(--muted)}.metric b{display:block;font-size:21px;margin-top:5px}
+h2{font-size:20px;margin:0 0 14px}.section{margin-top:24px}.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.platform{border:1px solid var(--line);background:white;border-radius:14px;padding:13px 6px;text-align:center;cursor:pointer}.platform .symbol{font-size:22px;display:block;margin-bottom:5px}.platform b{font-size:12px}.platform.selected{border:2px solid var(--green);background:#effaf4;color:#087744}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.task{border:1px solid var(--line);border-radius:15px;background:#fff;padding:16px}.task h3{font-size:16px;margin:0 0 7px}.task p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 13px}.task button,.primary{border:0;background:var(--orange);color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.task button.done{background:var(--green)}
+.info{font-size:13px;line-height:1.7;color:var(--muted)}.support{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.support a{background:var(--orange);color:white;border-radius:10px;padding:10px 14px;font-weight:700}
+footer{background:#25272c;color:white;padding:22px 0;font-size:13px}footer p{color:#c7cbd2;margin:6px 0 0}
+@media(max-width:600px){.platforms{grid-template-columns:repeat(3,1fr)}.balance{grid-template-columns:1fr 1fr}.hero{padding-top:23px}}
+</style>
+</head>
+<body>
+<header><div class="container">
+<nav><div class="brand"><div class="logo">IT</div><span>INCOME TASKS</span></div><button class="menu" onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})" aria-label="মেনু">☰</button></nav>
+<div class="hero"><small>WELCOME TO INCOME TASKS</small><h1>আপনার কার্যক্রম এক জায়গায়</h1><p>সোশ্যাল মিডিয়া ও ডিজিটাল দক্ষতা সম্পর্কিত কার্যক্রমের নির্দেশনা দেখুন এবং নিজের অগ্রগতি গুছিয়ে রাখুন।</p></div>
+</div></header>
+<main class="container">
+<section class="balance">
+<div class="metric"><span>আমার কার্যক্রম</span><b id="completedCount">০টি সম্পন্ন</b></div>
+<div class="metric"><span>নির্বাচিত বিভাগ</span><b id="selectedCount">০টি</b></div>
+</section>
+<section><h2>সোশ্যাল মিডিয়া বিভাগ</h2><div class="platforms">
+<button class="platform" data-platform="Instagram"><span class="symbol">◎</span><b>Instagram</b></button>
+<button class="platform" data-platform="YouTube"><span class="symbol">▶</span><b>YouTube</b></button>
+<button class="platform" data-platform="Facebook"><span class="symbol">f</span><b>Facebook</b></button>
+<button class="platform" data-platform="TikTok"><span class="symbol">♪</span><b>TikTok</b></button>
+<button class="platform" data-platform="Telegram"><span class="symbol">➤</span><b>Telegram</b></button>
+</div></section>
+<section class="section" id="tasks"><h2>কার্যক্রমের তালিকা</h2><div class="tasks">
+<article class="task"><h3>অনলাইন নিরাপত্তা</h3><p>শক্তিশালী পাসওয়ার্ড, দুই-ধাপ যাচাই এবং ব্যক্তিগত তথ্য সুরক্ষার নিয়ম জানুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
+<article class="task"><h3>সোশ্যাল মিডিয়া পরিচিতি</h3><p>সামাজিক যোগাযোগমাধ্যমে নিরাপদ ও দায়িত্বশীল আচরণের নিয়ম পড়ুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
+<article class="task"><h3>ডিজিটাল দক্ষতা</h3><p>মোবাইলে ফাইল, ছবি ও ওয়েবসাইট ব্যবহারের মৌলিক অনুশীলন করুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
+</div></section>
+<section class="section panel"><h2>কাজের নিয়ম</h2><p class="info">প্রতিটি কার্যক্রমের বিবরণ আগে পড়ুন। কোনো অচেনা ব্যক্তি টাকা, OTP, পাসওয়ার্ড বা ব্যক্তিগত অ্যাকাউন্টের প্রবেশাধিকার চাইলে তা দেবেন না। এই ওয়েবসাইটে কোনো আর্থিক লেনদেন বা টাকা উত্তোলনের ফিচার নেই।</p></section>
+<section class="section panel support"><div><h2 style="margin-bottom:5px">সাপোর্ট</h2><div class="info">সহায়তার জন্য Telegram-এ যোগাযোগ করুন।</div></div><a href="https://t.me/dihan_24_7" target="_blank" rel="noopener">Telegram Support ↗</a></section>
+</main>
+<footer><div class="container"><b>INCOME TASKS</b><p>ডিজিটাল কার্যক্রম ও দক্ষতা উন্নয়ন</p></div></footer>
+<script>
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function refresh(){document.getElementById("completedCount").textContent=bn(document.querySelectorAll(".task button.done").length)+"টি সম্পন্ন";document.getElementById("selectedCount").textContent=bn(document.querySelectorAll(".platform.selected").length)+"টি"}
+function markDone(btn){btn.classList.toggle("done");btn.textContent=btn.classList.contains("done")?"সম্পন্ন হয়েছে":"সম্পন্ন হিসেবে চিহ্নিত করুন";refresh()}
+document.querySelectorAll(".platform").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("selected");refresh()}));refresh();
+</script>
+</body>
+</html>
