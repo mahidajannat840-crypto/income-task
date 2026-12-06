@@ -95,7 +95,7 @@
         </button>
       </form>
 
-      <!-- Register Form (With Referral Code Field) -->
+      <!-- Register Form (With Referral Code Field & MAHI_24 Support) -->
       <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নাম</label>
@@ -119,10 +119,10 @@
         </div>
         <div class="p-3 rounded-xl bg-brand-soft/70 border border-orange-200">
           <label class="block text-xs font-bold text-slate-800 mb-1">Referral Code (রেফারেল কোড)</label>
-          <input id="regReferral" type="text" placeholder="রেফারেল কোড থাকলে লিখুন"
+          <input id="regReferral" type="text" placeholder="যেমন: MAHI_24"
             class="w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-semibold uppercase focus:border-brand focus:outline-none" />
           <p class="text-[11px] text-slate-600 mt-1">
-            রেফারেল লিংক থেকে অ্যাকাউন্ট করে ৫টি কাজ সম্পন্ন করলে রেফারার ৳40 পুরস্কার পাবেন।
+            রেফারেল লিংক বা কোড দিয়ে অ্যাকাউন্ট করে ৫টি কাজ সম্পন্ন করলে রেফারার ৳40 পুরস্কার পাবেন।
           </p>
         </div>
         <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
@@ -512,11 +512,9 @@
   </div>
 
   <script>
-    // Optional: Put your live backend API URL here when hosted (empty works seamlessly right now)
-    const API_BASE_URL = '';
-
     const STORAGE_KEY = 'income_tasks_shared_store_v1';
     const SESSION_KEY = 'income_tasks_active_member_id';
+    const SPECIAL_REFERRAL_CODES = ['MAHI_24'];
     const REFERRAL_REQUIRED_TASKS = 5;
     const REFERRAL_REWARD_AMOUNT = 40;
 
@@ -577,7 +575,7 @@
       do {
         const uniquePart = `${Date.now().toString(36).slice(-3).toUpperCase()}${Math.floor(100 + Math.random() * 900)}`;
         code = `IT-${cleanUser}-${uniquePart}`;
-      } while (existingMembers.some((m) => m.referral_code === code));
+      } while (existingMembers.some((m) => m.referral_code === code) || SPECIAL_REFERRAL_CODES.includes(code));
       return code;
     }
 
@@ -616,11 +614,16 @@
       }
 
       let referredByMember = null;
+      let referredByCode = null;
+
       if (inputRefCode) {
         referredByMember = store.members.find((m) => m.referral_code.toUpperCase() === inputRefCode) || null;
-        if (!referredByMember) {
+        const isSpecialCode = SPECIAL_REFERRAL_CODES.includes(inputRefCode);
+
+        if (!referredByMember && !isSpecialCode) {
           return showToast('প্রদত্ত Referral Code সঠিক নয়', true);
         }
+        referredByCode = inputRefCode;
       }
 
       const uniqueRefCode = generateUniqueReferralCode(username, store.members);
@@ -634,7 +637,7 @@
         account_status: 'active',
         referral_code: uniqueRefCode,
         referred_by_id: referredByMember ? referredByMember.id : null,
-        referred_by_code: referredByMember ? referredByMember.referral_code : null,
+        referred_by_code: referredByCode,
         referral_reward_claimed: false,
         available_balance: 0,
         pending_balance: 0,
@@ -649,7 +652,7 @@
       store.members.push(newMember);
       saveStore(store);
       localStorage.setItem(SESSION_KEY, String(newMember.id));
-      showToast(`স্বাগতম! আপনার ইউনিক রেফারেল কোড: ${uniqueRefCode}`);
+      showToast(`অ্যাকাউন্ট তৈরি হয়েছে! আপনার রেফারেল কোড: ${uniqueRefCode}`);
       openDashboard();
     }
 
@@ -728,7 +731,9 @@
       const mySubs = store.submissions.filter((s) => s.user_id === profile.id);
       const myWithdrawals = store.withdrawals.filter((w) => w.user_id === profile.id);
       const myTransactions = store.transactions.filter((t) => t.user_id === profile.id);
-      const myReferrals = store.members.filter((m) => m.referred_by_id === profile.id);
+      const myReferrals = store.members.filter(
+        (m) => m.referred_by_id === profile.id || m.referred_by_code === profile.referral_code
+      );
       const activeTasks = store.tasks.filter((t) => t.is_active);
       const activeNotices = store.notices.filter((n) => n.is_active);
 
@@ -816,7 +821,7 @@
         `).join('')
         : '<p class="text-slate-400">কোনো লেনদেন নেই।</p>';
 
-      renderTasksTab(store, profile, mySubs);
+      renderTasksTab(store, mySubs);
       renderWithdrawalAmounts(store.settings?.withdrawal_amounts);
       renderWithdrawals(myWithdrawals);
       renderReferrals(profile, myReferrals);
@@ -830,7 +835,7 @@
       renderAll();
     }
 
-    function renderTasksTab(store, profile, mySubs) {
+    function renderTasksTab(store, mySubs) {
       const filterNames = ['ALL', ...store.platforms.map((p) => p.name)];
       document.getElementById('platformFilterBar').innerHTML = filterNames.map((name) => `
         <button type="button" onclick="selectedPlatform='${name}'; renderAll();"
@@ -1070,6 +1075,7 @@
         ['Username', profile.username],
         ['Member ID', profile.member_code],
         ['Unique Referral Code', profile.referral_code],
+        ['Referred By Code', profile.referred_by_code || 'None'],
         ['Referral Count', referralCount],
         ['Account Status', profile.account_status],
         ['Total Approved Tasks', profile.total_approved_tasks],
@@ -1086,7 +1092,7 @@
       `).join('');
     }
 
-    // Boot: Auto-detect ?ref=CODE from URL
+    // Boot: Auto-detect ?ref=CODE from URL (supports MAHI_24 and all unique codes)
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const refCode = params.get('ref');
@@ -1098,4 +1104,4 @@
     })();
   </script>
 </body>
-  </html>
+</html>
