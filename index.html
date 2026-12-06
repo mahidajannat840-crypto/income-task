@@ -77,7 +77,7 @@
         </button>
         <button type="button" id="topBtnAdmin" onclick="switchWorkspace('admin')"
           class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand-soft border border-orange-200 text-brand">
-          Admin Site
+          Admin
         </button>
       </div>
     </div>
@@ -87,31 +87,33 @@
 
     <!-- ==================== 1. PUBLIC SITE ==================== -->
     <section id="workspace-public" class="space-y-6">
-      <div class="card-surface p-6 sm:p-8 bg-gradient-to-r from-brand to-orange-400 text-white border-0">
-        <div class="max-w-3xl space-y-2.5">
-          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
-            INCOME TASKS • OFFICIAL PUBLIC SITE
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            সহজ সোশ্যাল মিডিয়া কাজ সম্পন্ন করুন এবং রেফারেল বোনাস উপার্জন করুন
+      <!-- 3-Line Banner + Admin Button Directly Below -->
+      <div class="space-y-3">
+        <div class="card-surface p-6 bg-gradient-to-r from-brand to-orange-400 text-white border-0 space-y-1.5">
+          <h1 class="text-xl sm:text-2xl font-extrabold leading-snug">
+            INCOME TASKS — সোশ্যাল মিডিয়া কাজ ও রেফারেল পোর্টাল
           </h1>
-          <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
-            TikTok, Facebook, Instagram, YouTube ও Telegram কাজ সম্পন্ন করে প্রমাণ জমা দিন। রেফারেল কোড দিয়ে যুক্ত হয়ে ৫টি কাজ অনুমোদিত হলে নির্ধারিত ৳40 রেফারেল বোনাস কার্যকর হয়।
+          <p class="text-xs sm:text-sm text-white/95">
+            TikTok, Facebook, Instagram, YouTube ও Telegram কাজ সম্পন্ন করে প্রমাণ জমা দিন।
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <button type="button" onclick="switchWorkspace('member', 'register')"
-              class="px-4 py-2 rounded-xl bg-white text-brand text-xs font-extrabold shadow-sm">
-              লগইন / রেজিস্ট্রেশন →
-            </button>
-            <button type="button" onclick="switchWorkspace('admin')"
-              class="px-4 py-2 rounded-xl bg-white/15 border border-white/40 text-white text-xs font-bold">
-              Admin Site (No Password)
-            </button>
-            <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-              class="px-4 py-2 rounded-xl bg-slate-900/25 text-white text-xs font-bold">
-              Support: @dihan_24_7
-            </a>
-          </div>
+          <p class="text-xs sm:text-sm text-white/95">
+            রেফারেল কোড দিয়ে যুক্ত হয়ে ৫টি কাজ অনুমোদিত হলে ৳40 বোনাস কার্যকর হয়।
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="switchWorkspace('admin')"
+            class="btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold shadow-sm">
+            Admin
+          </button>
+          <button type="button" onclick="switchWorkspace('member', 'register')"
+            class="px-4 py-2.5 rounded-xl bg-white border border-orange-200 text-brand text-xs font-extrabold">
+            লগইন / রেজিস্ট্রেশন
+          </button>
+          <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-brand-soft text-slate-700 text-xs font-bold">
+            Support: @dihan_24_7
+          </a>
         </div>
       </div>
 
@@ -135,7 +137,7 @@
         </div>
       </div>
 
-      <!-- Platforms -->
+      <!-- 5 App Logos Grid -->
       <div class="space-y-3">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Social Platforms & Rates</h2>
         <div id="pubPlatformsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
@@ -160,7 +162,7 @@
         <div class="flex items-center justify-between">
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Available Tasks</h2>
           <button type="button" onclick="switchWorkspace('admin')" class="text-xs font-extrabold text-brand hover:underline">
-            + Admin Site থেকে কাজ অ্যাড করুন
+            + Admin থেকে কাজ অ্যাড করুন
           </button>
         </div>
         <div id="pubTasksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -169,7 +171,6 @@
 
     <!-- ==================== 2. MEMBER PORTAL ==================== -->
     <section id="workspace-member" class="hidden space-y-6">
-      <!-- Auth Box (Shown when not logged in) -->
       <div id="memberAuthBox" class="card-surface w-full max-w-md mx-auto p-6 sm:p-8">
         <div class="text-center mb-5">
           <h2 class="text-xl font-extrabold text-slate-900">INCOME <span class="text-brand">TASKS</span> Member</h2>
@@ -230,7 +231,6 @@
         </form>
       </div>
 
-      <!-- Member Dashboard (Shown when logged in) -->
       <div id="memberDashboardBox" class="hidden space-y-6">
         <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -249,7 +249,6 @@
           </div>
         </div>
 
-        <!-- Member Home -->
         <div id="msub-home" class="space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="card-surface p-4">
@@ -282,7 +281,6 @@
           </div>
         </div>
 
-        <!-- Member Tasks -->
         <div id="msub-tasks" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base font-extrabold text-slate-900">Tasks</h3>
@@ -291,7 +289,6 @@
           <div id="allTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Member Balance & Withdrawal -->
         <div id="msub-balance" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div class="card-surface p-4">
@@ -341,7 +338,6 @@
           </div>
         </div>
 
-        <!-- Member Referral & History -->
         <div id="msub-history" class="hidden space-y-5 text-xs">
           <div class="card-surface p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -388,7 +384,6 @@
         </div>
       </div>
 
-      <!-- Admin Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="card-surface p-4">
           <p class="text-xs text-slate-500">মোট মেম্বার</p>
@@ -408,7 +403,6 @@
         </div>
       </div>
 
-      <!-- Admin Tabs -->
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="switchAdminSubTab('tasks')" data-asub="tasks"
           class="asub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-brand text-white">
@@ -428,7 +422,6 @@
         </button>
       </div>
 
-      <!-- Admin: Tasks -->
       <div id="asub-tasks" class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
         <form onsubmit="handleAddTask(event)" class="card-surface p-5 space-y-3">
           <h2 class="text-sm font-extrabold text-slate-900">নতুন কাজ অ্যাড করুন</h2>
@@ -471,7 +464,6 @@
         </div>
       </div>
 
-      <!-- Admin: Members Balance & User IDs -->
       <div id="asub-members" class="hidden card-surface p-5 space-y-4 text-xs">
         <div>
           <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের টাকা, ইউজার আইডি ও রেফারেল তথ্য</h2>
@@ -494,13 +486,11 @@
         </div>
       </div>
 
-      <!-- Admin: Withdrawal History -->
       <div id="asub-withdrawals" class="hidden card-surface p-5 space-y-3 text-xs">
         <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের উত্তোলন ইতিহাস (Withdrawal History)</h2>
         <div id="admWithdrawalsBox" class="space-y-2.5"></div>
       </div>
 
-      <!-- Admin: Proof Approvals -->
       <div id="asub-proofs" class="hidden card-surface p-5 space-y-3 text-xs">
         <h2 class="text-sm font-extrabold text-slate-900">কাজের প্রমাণ অনুমোদন (৫টি কাজ Approve হলে ৳40 রেফারেল বোনাস)</h2>
         <div id="admProofsBox" class="space-y-2.5"></div>
@@ -548,6 +538,14 @@
     const SPECIAL_REFERRAL_CODES = ['MAHI_24'];
     const REFERRAL_REQUIRED_TASKS = 5;
     const REFERRAL_REWARD_AMOUNT = 40;
+
+    const PLATFORM_ICONS = {
+      TikTok: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+      Facebook: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
+      Instagram: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+      YouTube: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+      Telegram: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>`
+    };
 
     let selectedPlatform = 'ALL';
 
@@ -1025,13 +1023,15 @@
       const notices = (store.notices || []).filter((n) => n.is_active !== false);
       const platforms = store.platforms || [];
 
-      // Public
       document.getElementById('pubActiveTasksCount').textContent = activeTasks.length;
       document.getElementById('pubMembersCount').textContent = members.length;
       document.getElementById('pubRefRuleText').textContent = `${store.settings?.referral_required_tasks || 5} = ৳${store.settings?.referral_reward_amount || 40}`;
 
       document.getElementById('pubPlatformsGrid').innerHTML = platforms.map((p) => `
-        <div class="card-surface p-4 text-center">
+        <div class="card-surface p-4 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-2xl bg-brand-soft flex items-center justify-center mb-2">
+            ${PLATFORM_ICONS[p.name] || ''}
+          </div>
           <div class="font-extrabold text-sm text-slate-900">${p.name}</div>
           <div class="text-xs font-bold text-brand mt-1">${p.name === 'YouTube' && Number(p.rate) === 0 ? 'Admin Set' : `৳${Number(p.rate).toFixed(2)}`}</div>
         </div>
@@ -1051,7 +1051,10 @@
           <div class="card-surface p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[11px] font-bold">${t.platform_name}</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[11px] font-bold">
+                  <span class="w-3.5 h-3.5 inline-flex items-center justify-center [&>svg]:w-3.5 [&>svg]:h-3.5">${PLATFORM_ICONS[t.platform_name] || ''}</span>
+                  ${t.platform_name}
+                </span>
                 <span class="text-sm font-extrabold text-brand">৳${Number(t.reward_amount).toFixed(2)}</span>
               </div>
               <h3 class="font-extrabold text-sm text-slate-900 mt-2">${t.title}</h3>
@@ -1063,9 +1066,8 @@
             </div>
           </div>
         `).join('')
-        : '<div class="card-surface p-6 text-center text-xs text-slate-500 col-span-2">এখনো কোনো কাজ অ্যাড করা হয়নি। Admin Site থেকে কাজ অ্যাড করুন।</div>';
+        : '<div class="card-surface p-6 text-center text-xs text-slate-500 col-span-2">এখনো কোনো কাজ অ্যাড করা হয়নি। Admin থেকে কাজ অ্যাড করুন।</div>';
 
-      // Member
       const profile = getCurrentMember(store);
       document.getElementById('memberAuthBox').classList.toggle('hidden', Boolean(profile));
       document.getElementById('memberDashboardBox').classList.toggle('hidden', !profile);
@@ -1143,7 +1145,6 @@
           : '<p class="text-slate-400">কোনো কাজের ইতিহাস নেই।</p>';
       }
 
-      // Admin
       const totalAvail = members.reduce((sum, m) => sum + Number(m.available_balance || 0), 0);
       document.getElementById('admStatMembers').textContent = members.length;
       document.getElementById('admStatTasks').textContent = activeTasks.length;
@@ -1232,4 +1233,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
