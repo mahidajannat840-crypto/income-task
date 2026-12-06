@@ -51,7 +51,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg"></div>
 
-  <!-- ==================== AUTH VIEW (LOGIN / REGISTER WITH REFERRAL CODE) ==================== -->
+  <!-- ==================== AUTH VIEW (LOGIN / REGISTER WITH AUTO REFERRAL CODE) ==================== -->
   <section id="authView" class="min-h-screen flex items-center justify-center px-4 py-8">
     <div class="card-surface w-full max-w-md p-6 sm:p-8">
       <!-- INCOME TASKS Logo -->
@@ -95,7 +95,7 @@
         </button>
       </form>
 
-      <!-- Register Form (With Referral Code Field & MAHI_24 Support) -->
+      <!-- Register Form (Auto-fills Referral Code from Link) -->
       <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নাম</label>
@@ -118,11 +118,14 @@
             class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
         </div>
         <div class="p-3 rounded-xl bg-brand-soft/70 border border-orange-200">
-          <label class="block text-xs font-bold text-slate-800 mb-1">Referral Code (রেফারেল কোড)</label>
-          <input id="regReferral" type="text" placeholder="যেমন: MAHI_24"
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-bold text-slate-800">Referral Code (রেফারেল কোড)</label>
+            <span id="autoRefBadge" class="hidden px-2 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold">Auto Filled</span>
+          </div>
+          <input id="regReferral" type="text" placeholder="রেফারেল লিংক থেকে আসলে অটো বসবে"
             class="w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-semibold uppercase focus:border-brand focus:outline-none" />
           <p class="text-[11px] text-slate-600 mt-1">
-            রেফারেল লিংক বা কোড দিয়ে অ্যাকাউন্ট করে ৫টি কাজ সম্পন্ন করলে রেফারার ৳40 পুরস্কার পাবেন।
+            রেফারেল লিংক থেকে অ্যাকাউন্ট করে ৫টি কাজ সম্পন্ন করলে রেফারার ৳40 পুরস্কার পাবেন।
           </p>
         </div>
         <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
@@ -400,17 +403,17 @@
       <section id="tab-history" class="hidden space-y-5">
         <div class="card-surface p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <h3 class="text-base font-extrabold text-slate-900">My Unique Referral System</h3>
+            <h3 class="text-base font-extrabold text-slate-900">Share Referral Link</h3>
             <span id="myReferralCodeBadge" class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-extrabold"></span>
           </div>
           <p class="text-xs text-slate-600 mb-3">
-            প্রতিটি মেম্বারের জন্য আলাদা রেফারেল কোড ও লিংক তৈরি হয়। আপনার লিংক বা কোড দিয়ে যে মেম্বার অ্যাকাউন্ট করবে এবং <span class="font-bold text-brand">5</span>টি কাজ সম্পন্ন করবে, আপনি একবার <span class="font-bold text-brand">৳40</span> (৪০ টাকা) পুরস্কার পাবেন।
+            নিচের লিংকটি কপি করে আপনার বন্ধুকে শেয়ার করুন। বন্ধু এই লিংকে ঢুকলে আপনার আলাদা রেফারেল কোড অটোমেটিক বসে যাবে এবং সে <span class="font-bold text-brand">5</span>টি কাজ সম্পন্ন করলে আপনি একবার <span class="font-bold text-brand">৳40</span> (৪০ টাকা) পুরস্কার পাবেন।
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="myReferralLink" type="text" readonly
               class="flex-1 rounded-xl border border-orange-200 bg-brand-soft px-3.5 py-2 text-xs font-semibold text-slate-800" />
             <button type="button" onclick="copyReferralLink()"
-              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Copy Link</button>
+              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Copy Referral Link</button>
           </div>
           <div class="mt-4">
             <h4 class="text-xs font-extrabold text-slate-800 mb-2">Referral History</h4>
@@ -579,6 +582,11 @@
       return code;
     }
 
+    function buildSiteReferralLink(referralCode) {
+      const siteBase = `${window.location.origin}${window.location.pathname}`;
+      return `${siteBase}?ref=${encodeURIComponent(referralCode)}`;
+    }
+
     function showToast(msg, isError = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -652,7 +660,8 @@
       store.members.push(newMember);
       saveStore(store);
       localStorage.setItem(SESSION_KEY, String(newMember.id));
-      showToast(`অ্যাকাউন্ট তৈরি হয়েছে! আপনার রেফারেল কোড: ${uniqueRefCode}`);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      showToast(`অ্যাকাউন্ট তৈরি হয়েছে! আপনার আলাদা রেফারেল কোড: ${uniqueRefCode}`);
       openDashboard();
     }
 
@@ -1029,9 +1038,9 @@
     }
 
     function renderReferrals(profile, referrals) {
-      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = buildSiteReferralLink(profile.referral_code);
       document.getElementById('myReferralCodeBadge').textContent = `Code: ${profile.referral_code}`;
-      document.getElementById('myReferralLink').value = `${baseUrl}?ref=${encodeURIComponent(profile.referral_code)}`;
+      document.getElementById('myReferralLink').value = shareUrl;
 
       document.getElementById('referralList').innerHTML = referrals.length
         ? referrals.map((r) => `
@@ -1045,14 +1054,15 @@
             </span>
           </div>
         `).join('')
-        : '<p class="text-slate-400">এখনো আপনার রেফারেল কোড দিয়ে কেউ যুক্ত হয়নি।</p>';
+        : '<p class="text-slate-400">এখনো আপনার রেফারেল লিংক দিয়ে কেউ যুক্ত হয়নি।</p>';
     }
 
     function copyReferralLink() {
       const input = document.getElementById('myReferralLink');
       input.select();
+      input.setSelectionRange(0, 99999);
       navigator.clipboard?.writeText(input.value);
-      showToast('আপনার ইউনিক রেফারেল লিংক কপি হয়েছে');
+      showToast('সাইটের রেফারেল লিংক কপি হয়েছে');
     }
 
     function renderSubmissions(submissions) {
@@ -1092,16 +1102,19 @@
       `).join('');
     }
 
-    // Boot: Auto-detect ?ref=CODE from URL (supports MAHI_24 and all unique codes)
+    // Boot: Auto-detect ?ref=CODE from URL and open Registration tab with code pre-filled
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const refCode = params.get('ref');
       if (refCode) {
-        document.getElementById('regReferral').value = refCode.toUpperCase();
+        const refInput = document.getElementById('regReferral');
+        const badge = document.getElementById('autoRefBadge');
+        refInput.value = refCode.trim().toUpperCase();
+        badge?.classList.remove('hidden');
         switchAuthTab('register');
       }
       openDashboard();
     })();
   </script>
 </body>
-</html>
+          </html>
