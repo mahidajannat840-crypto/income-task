@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INCOME TASKS — Member Portal</title>
+  <title>INCOME TASKS — All-in-One Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -46,445 +46,470 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-24 md:pb-10">
+<body class="min-h-screen pb-24 md:pb-12">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg"></div>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg"></div>
 
-  <!-- ==================== AUTH VIEW (LOGIN / REGISTER WITH AUTO REFERRAL CODE) ==================== -->
-  <section id="authView" class="min-h-screen flex items-center justify-center px-4 py-8">
-    <div class="card-surface w-full max-w-md p-6 sm:p-8">
-      <!-- INCOME TASKS Logo -->
-      <div class="flex items-center justify-center gap-3 mb-6">
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-100">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchWorkspace('public')" class="flex items-center gap-2 text-left">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none">
           <rect x="6" y="28" width="7" height="14" rx="2" fill="#FFB37A"/>
           <rect x="17" y="20" width="7" height="22" rx="2" fill="#FF8A2B"/>
           <rect x="28" y="12" width="7" height="30" rx="2" fill="#FF6B00"/>
           <path d="M10 18L22 9L30 14L41 5M41 5H33M41 5V13" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div>
-          <div class="text-2xl font-extrabold tracking-tight text-slate-900">
-            INCOME <span class="text-brand">TASKS</span>
-          </div>
-          <p class="text-xs text-slate-500">Member Login & Registration</p>
-        </div>
-      </div>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">
+          INCOME <span class="text-brand">TASKS</span>
+        </span>
+      </button>
 
-      <!-- Mode Switch -->
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-orange-50 mb-6">
-        <button type="button" id="tabLogin" onclick="switchAuthTab('login')"
-          class="py-2 rounded-lg text-sm font-bold bg-brand text-white shadow-sm">লগইন</button>
-        <button type="button" id="tabRegister" onclick="switchAuthTab('register')"
-          class="py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-brand">রেজিস্ট্রেশন</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Username অথবা Email</label>
-          <input id="loginIdentifier" type="text" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-          <input id="loginPassword" type="password" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
-          লগইন করুন
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="topBtnPublic" onclick="switchWorkspace('public')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand text-white shadow-sm">
+          Public Site
         </button>
-      </form>
-
-      <!-- Register Form (Auto-fills Referral Code from Link) -->
-      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">পূর্ণ নাম</label>
-          <input id="regName" type="text" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-          <input id="regUsername" type="text" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-          <input id="regEmail" type="email" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Password (কমপক্ষে ৬ অক্ষর)</label>
-          <input id="regPassword" type="password" minlength="6" required
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
-        </div>
-        <div class="p-3 rounded-xl bg-brand-soft/70 border border-orange-200">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <label class="block text-xs font-bold text-slate-800">Referral Code (রেফারেল কোড)</label>
-            <span id="autoRefBadge" class="hidden px-2 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold">Auto Filled</span>
-          </div>
-          <input id="regReferral" type="text" placeholder="রেফারেল লিংক থেকে আসলে অটো বসবে"
-            class="w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-semibold uppercase focus:border-brand focus:outline-none" />
-          <p class="text-[11px] text-slate-600 mt-1">
-            রেফারেল লিংক থেকে অ্যাকাউন্ট করে ৫টি কাজ সম্পন্ন করলে রেফারার ৳40 পুরস্কার পাবেন।
-          </p>
-        </div>
-        <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
-          নতুন অ্যাকাউন্ট তৈরি করুন
+        <button type="button" id="topBtnMember" onclick="switchWorkspace('member')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand-soft border border-orange-200 text-brand">
+          Member Portal
         </button>
-      </form>
-
-      <div class="mt-6 pt-4 border-t border-orange-100 flex items-center justify-between text-xs text-slate-500">
-        <span>INCOME TASKS</span>
-        <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-          class="font-semibold text-brand hover:underline">Support: @dihan_24_7</a>
+        <button type="button" id="topBtnAdmin" onclick="switchWorkspace('admin')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand-soft border border-orange-200 text-brand">
+          Admin Site
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ==================== MEMBER PORTAL VIEW ==================== -->
-  <div id="memberApp" class="hidden">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-100">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <button type="button" onclick="toggleSideDrawer()"
-            class="p-2 rounded-xl border border-orange-100 text-slate-700 hover:bg-brand-soft" aria-label="Menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
-          <a href="#home" onclick="navigateTab('home')" class="flex items-center gap-2">
-            <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none">
-              <rect x="6" y="28" width="7" height="14" rx="2" fill="#FFB37A"/>
-              <rect x="17" y="20" width="7" height="22" rx="2" fill="#FF8A2B"/>
-              <rect x="28" y="12" width="7" height="30" rx="2" fill="#FF6B00"/>
-              <path d="M10 18L22 9L30 14L41 5M41 5H33M41 5V13" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">
-              INCOME <span class="text-brand">TASKS</span>
-            </span>
-          </a>
-        </div>
+  <main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="toggleThemeAccent()" title="Theme Option"
-            class="px-2.5 py-1.5 rounded-xl border border-orange-200 bg-brand-soft text-xs font-semibold text-brand">
-            Theme
-          </button>
-          <button type="button" onclick="navigateTab('profile')"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-soft border border-orange-200 text-left">
-            <span class="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center text-xs font-bold" id="headerAvatar">M</span>
-            <span class="hidden sm:inline text-xs font-bold text-slate-800" id="headerUserName">Member</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Slide Menu Drawer (With Logos/Icons) -->
-    <div id="sideDrawer" class="fixed inset-0 z-40 hidden">
-      <div class="fixed inset-0 bg-slate-900/30" onclick="toggleSideDrawer()"></div>
-      <aside class="relative w-72 max-w-[82vw] h-full bg-white p-5 flex flex-col justify-between shadow-xl border-r border-orange-100">
-        <div>
-          <div class="flex items-center justify-between pb-4 border-b border-orange-100">
-            <span class="font-extrabold text-base text-slate-900">INCOME <span class="text-brand">TASKS</span></span>
-            <button type="button" onclick="toggleSideDrawer()" class="text-slate-500 text-sm font-bold">✕</button>
-          </div>
-          <nav class="mt-4 space-y-1.5 text-sm font-semibold">
-            <button onclick="navigateTab('home'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
-              <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
-              </svg>
-              <span>Home</span>
-            </button>
-            <button onclick="navigateTab('tasks'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
-              <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-              </svg>
-              <span>Tasks</span>
-            </button>
-            <button onclick="navigateTab('balance'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
-              <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V9a2 2 0 012-2zm13 6h4"/>
-              </svg>
-              <span>Balance</span>
-            </button>
-            <button onclick="navigateTab('history'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
-              <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              <span>History</span>
-            </button>
-            <button onclick="navigateTab('profile'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
-              <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-              </svg>
-              <span>Profile</span>
-            </button>
-          </nav>
-        </div>
-        <div class="space-y-2 pt-4 border-t border-orange-100">
-          <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-            class="block w-full text-center py-2.5 rounded-xl bg-brand-soft text-brand text-xs font-bold">
-            Telegram Support (@dihan_24_7)
-          </a>
-          <button type="button" onclick="logout()"
-            class="w-full py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-bold hover:bg-red-50">
-            লগআউট
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
-
-      <!-- Top Banner -->
-      <div class="card-surface p-4 bg-gradient-to-r from-brand to-orange-400 text-white border-0 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p class="text-xs uppercase tracking-wider font-semibold opacity-90">INCOME TASKS</p>
-          <p class="text-sm sm:text-base font-bold mt-0.5">নিয়ম মেনে সোশ্যাল প্ল্যাটফর্মের কাজ সম্পন্ন করুন এবং আপনার ব্যালেন্স পরিচালনা করুন।</p>
-        </div>
-        <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-white text-brand text-xs font-extrabold shadow-sm">
-          Support
-        </a>
-      </div>
-
-      <!-- ==================== TAB: HOME ==================== -->
-      <section id="tab-home" class="space-y-6">
-        <!-- 4 Summary Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="card-surface p-4">
-            <p class="text-xs font-medium text-slate-500">New Status</p>
-            <p id="statNewStatus" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
-            <span class="inline-block mt-1.5 text-[11px] font-semibold text-brand">Pending Submissions</span>
-          </div>
-          <div class="card-surface p-4">
-            <p class="text-xs font-medium text-slate-500">My Balance</p>
-            <p id="statMyBalance" class="text-xl sm:text-2xl font-extrabold text-brand mt-1">৳0.00</p>
-            <span class="inline-block mt-1.5 text-[11px] font-semibold text-slate-500">Available</span>
-          </div>
-          <div class="card-surface p-4">
-            <p class="text-xs font-medium text-slate-500">Total Spend</p>
-            <p id="statTotalSpend" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
-            <span class="inline-block mt-1.5 text-[11px] font-semibold text-slate-500">All Time Paid</span>
-          </div>
-          <div class="card-surface p-4">
-            <p class="text-xs font-medium text-slate-500">Total Orders</p>
-            <p id="statTotalOrders" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
-            <span class="inline-block mt-1.5 text-[11px] font-semibold text-slate-500">Completed Withdrawals</span>
-          </div>
-        </div>
-
-        <!-- 5 Social Platforms Section -->
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Social Platforms</h2>
-            <span class="text-xs font-semibold text-brand">5 Verified Platforms</span>
-          </div>
-          <div id="platformsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
-        </div>
-
-        <!-- Available Tasks, Latest Tasks, Notice Board -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="card-surface p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-extrabold text-sm text-slate-900">Available Tasks</h3>
-              <button onclick="navigateTab('tasks')" class="text-xs font-bold text-brand">View All</button>
-            </div>
-            <div id="homeAvailableTasks" class="space-y-2.5 text-xs"></div>
-          </div>
-
-          <div class="card-surface p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-extrabold text-sm text-slate-900">Latest Tasks</h3>
-              <button onclick="navigateTab('tasks')" class="text-xs font-bold text-brand">View All</button>
-            </div>
-            <div id="homeLatestTasks" class="space-y-2.5 text-xs"></div>
-          </div>
-
-          <div class="card-surface p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-extrabold text-sm text-slate-900">Notice Board</h3>
-              <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-                class="text-xs font-bold text-brand">Support</a>
-            </div>
-            <div id="homeNotices" class="space-y-2.5 text-xs"></div>
-          </div>
-        </div>
-
-        <!-- My Activity & Recent Transactions -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="card-surface p-4">
-            <h3 class="font-extrabold text-sm text-slate-900 mb-3">My Activity</h3>
-            <div id="homeMyActivity" class="space-y-2 text-xs"></div>
-          </div>
-          <div class="card-surface p-4">
-            <h3 class="font-extrabold text-sm text-slate-900 mb-3">Recent Transactions</h3>
-            <div id="homeTransactions" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB: TASKS ==================== -->
-      <section id="tab-tasks" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-extrabold text-slate-900">Tasks</h2>
-          <div id="platformFilterBar" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div id="allTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
-
-      <!-- ==================== TAB: BALANCE & WITHDRAWAL ==================== -->
-      <section id="tab-balance" class="hidden space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="card-surface p-4">
-            <p class="text-xs text-slate-500">Available Balance</p>
-            <p id="balAvailable" class="text-2xl font-extrabold text-brand mt-1">৳0.00</p>
-          </div>
-          <div class="card-surface p-4">
-            <p class="text-xs text-slate-500">Pending Balance</p>
-            <p id="balPending" class="text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
-          </div>
-          <div class="card-surface p-4">
-            <p class="text-xs text-slate-500">Reserved Balance</p>
-            <p id="balReserved" class="text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
-          </div>
-        </div>
-
-        <!-- Withdrawal Request Card -->
-        <div class="card-surface p-5 max-w-xl">
-          <h3 class="text-base font-extrabold text-slate-900 mb-1">Withdrawal Request</h3>
-          <p class="text-xs text-slate-500 mb-4">নির্ধারিত অ্যামাউন্ট ও পেমেন্ট পদ্ধতি নির্বাচন করুন। আবেদনের সাথে সাথে ব্যালেন্স রিজার্ভ হবে।</p>
-
-          <form id="withdrawalForm" onsubmit="submitWithdrawal(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">Select Amount</label>
-              <div id="amountButtons" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
-              <input type="hidden" id="selectedWithdrawAmount" required />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">Payment Method</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button type="button" onclick="selectMethod('bKash')" data-method="bKash"
-                  class="method-btn py-2.5 rounded-xl border border-slate-200 text-xs font-bold">bKash</button>
-                <button type="button" onclick="selectMethod('Nagad')" data-method="Nagad"
-                  class="method-btn py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Nagad</button>
-                <button type="button" onclick="selectMethod('Rocket')" data-method="Rocket"
-                  class="method-btn py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Rocket</button>
-                <button type="button" onclick="selectMethod('Upay')" data-method="Upay"
-                  class="method-btn py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Upay</button>
-              </div>
-              <input type="hidden" id="selectedWithdrawMethod" required />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Payment Account Number</label>
-              <input id="withdrawAccountNumber" type="text" required pattern="[0-9]{11,14}"
-                placeholder="01XXXXXXXXX"
-                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
-            </div>
-
-            <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-bold">
-              Submit Withdrawal Request
-            </button>
-          </form>
-        </div>
-
-        <!-- Withdrawal History -->
-        <div class="card-surface p-4">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Withdrawal History</h3>
-          <div id="withdrawalHistoryList" class="space-y-2.5 text-xs"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB: HISTORY & REFERRAL ==================== -->
-      <section id="tab-history" class="hidden space-y-5">
-        <div class="card-surface p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <h3 class="text-base font-extrabold text-slate-900">Share Referral Link</h3>
-            <span id="myReferralCodeBadge" class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-extrabold"></span>
-          </div>
-          <p class="text-xs text-slate-600 mb-3">
-            নিচের লিংকটি কপি করে আপনার বন্ধুকে শেয়ার করুন। বন্ধু এই লিংকে ঢুকলে আপনার আলাদা রেফারেল কোড অটোমেটিক বসে যাবে এবং সে <span class="font-bold text-brand">5</span>টি কাজ সম্পন্ন করলে আপনি একবার <span class="font-bold text-brand">৳40</span> (৪০ টাকা) পুরস্কার পাবেন।
+    <!-- ==================== 1. PUBLIC SITE ==================== -->
+    <section id="workspace-public" class="space-y-6">
+      <div class="card-surface p-6 sm:p-8 bg-gradient-to-r from-brand to-orange-400 text-white border-0">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+            INCOME TASKS • OFFICIAL PUBLIC SITE
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            সহজ সোশ্যাল মিডিয়া কাজ সম্পন্ন করুন এবং রেফারেল বোনাস উপার্জন করুন
+          </h1>
+          <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+            TikTok, Facebook, Instagram, YouTube ও Telegram কাজ সম্পন্ন করে প্রমাণ জমা দিন। রেফারেল কোড দিয়ে যুক্ত হয়ে ৫টি কাজ অনুমোদিত হলে নির্ধারিত ৳40 রেফারেল বোনাস কার্যকর হয়।
           </p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="myReferralLink" type="text" readonly
-              class="flex-1 rounded-xl border border-orange-200 bg-brand-soft px-3.5 py-2 text-xs font-semibold text-slate-800" />
-            <button type="button" onclick="copyReferralLink()"
-              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Copy Referral Link</button>
-          </div>
-          <div class="mt-4">
-            <h4 class="text-xs font-extrabold text-slate-800 mb-2">Referral History</h4>
-            <div id="referralList" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-
-        <div class="card-surface p-4">
-          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Task Submission History</h3>
-          <div id="submissionHistoryList" class="space-y-2.5 text-xs"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB: PROFILE ==================== -->
-      <section id="tab-profile" class="hidden space-y-4">
-        <div class="card-surface p-5">
-          <h3 class="text-base font-extrabold text-slate-900 mb-4">Member Profile</h3>
-          <div id="profileDetailsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
-          <div class="mt-5 pt-4 border-t border-orange-100 flex flex-wrap gap-2">
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button type="button" onclick="switchWorkspace('member', 'register')"
+              class="px-4 py-2 rounded-xl bg-white text-brand text-xs font-extrabold shadow-sm">
+              লগইন / রেজিস্ট্রেশন →
+            </button>
+            <button type="button" onclick="switchWorkspace('admin')"
+              class="px-4 py-2 rounded-xl bg-white/15 border border-white/40 text-white text-xs font-bold">
+              Admin Site (No Password)
+            </button>
             <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer"
-              class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Contact Support (@dihan_24_7)</a>
-            <button type="button" onclick="logout()"
-              class="px-4 py-2 rounded-xl border border-red-200 text-red-600 text-xs font-bold">Logout</button>
+              class="px-4 py-2 rounded-xl bg-slate-900/25 text-white text-xs font-bold">
+              Support: @dihan_24_7
+            </a>
           </div>
         </div>
-      </section>
+      </div>
 
-    </main>
+      <!-- Public Summary -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Active Tasks</p>
+          <p id="pubActiveTasksCount" class="text-2xl font-extrabold text-brand mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Total Members</p>
+          <p id="pubMembersCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Referral Bonus</p>
+          <p id="pubRefRuleText" class="text-2xl font-extrabold text-brand mt-1">5 = ৳40</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Special Ref Code</p>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">MAHI_24</p>
+        </div>
+      </div>
 
-    <!-- Mobile Bottom Navigation (With Logos/Icons) -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-orange-100 md:hidden">
-      <div class="grid grid-cols-5 h-16 text-[10px] font-bold">
-        <button type="button" onclick="navigateTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-brand">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
-          </svg>
-          <span>Home</span>
+      <!-- Platforms -->
+      <div class="space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Social Platforms & Rates</h2>
+        <div id="pubPlatformsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
+      </div>
+
+      <!-- Notices & Rules -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="card-surface p-5 lg:col-span-2 space-y-3">
+          <h2 class="text-base font-extrabold text-slate-900">Notice Board</h2>
+          <div id="pubNoticesList" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="card-surface p-5 space-y-2 text-xs text-slate-700">
+          <h2 class="text-base font-extrabold text-slate-900">কাজ করার নিয়ম</h2>
+          <p>১. Member Portal-এ লগইন বা রেজিস্ট্রেশন করুন।</p>
+          <p>২. কাজ সম্পন্ন করে স্ক্রিনশট প্রমাণ জমা দিন।</p>
+          <p>৩. রেফার করা মেম্বারের ৫টি কাজ Approve হলে ৳40 বোনাস যোগ হবে।</p>
+        </div>
+      </div>
+
+      <!-- Open Tasks -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Available Tasks</h2>
+          <button type="button" onclick="switchWorkspace('admin')" class="text-xs font-extrabold text-brand hover:underline">
+            + Admin Site থেকে কাজ অ্যাড করুন
+          </button>
+        </div>
+        <div id="pubTasksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MEMBER PORTAL ==================== -->
+    <section id="workspace-member" class="hidden space-y-6">
+      <!-- Auth Box (Shown when not logged in) -->
+      <div id="memberAuthBox" class="card-surface w-full max-w-md mx-auto p-6 sm:p-8">
+        <div class="text-center mb-5">
+          <h2 class="text-xl font-extrabold text-slate-900">INCOME <span class="text-brand">TASKS</span> Member</h2>
+          <p class="text-xs text-slate-500 mt-1">লগইন অথবা নতুন অ্যাকাউন্ট তৈরি করুন</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-orange-50 mb-5">
+          <button type="button" id="tabLogin" onclick="switchAuthTab('login')"
+            class="py-2 rounded-lg text-xs font-extrabold bg-brand text-white">লগইন</button>
+          <button type="button" id="tabRegister" onclick="switchAuthTab('register')"
+            class="py-2 rounded-lg text-xs font-extrabold text-slate-600">রেজিস্ট্রেশন</button>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Username অথবা Email</label>
+            <input id="loginIdentifier" type="text" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password</label>
+            <input id="loginPassword" type="password" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-extrabold">লগইন করুন</button>
+        </form>
+
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 text-xs hidden">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">পূর্ণ নাম</label>
+            <input id="regName" type="text" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Username</label>
+            <input id="regUsername" type="text" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email</label>
+            <input id="regEmail" type="email" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password (কমপক্ষে ৬ অক্ষর)</label>
+            <input id="regPassword" type="password" minlength="6" required
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand focus:outline-none" />
+          </div>
+          <div class="p-3 rounded-xl bg-brand-soft/70 border border-orange-200">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="block font-bold text-slate-800">Referral Code</label>
+              <span id="autoRefBadge" class="hidden px-2 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold">Auto Filled</span>
+            </div>
+            <input id="regReferral" type="text" placeholder="যেমন: MAHI_24 বা বন্ধুর কোড"
+              class="w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-semibold uppercase focus:border-brand focus:outline-none" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-extrabold">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+        </form>
+      </div>
+
+      <!-- Member Dashboard (Shown when logged in) -->
+      <div id="memberDashboardBox" class="hidden space-y-6">
+        <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="headerAvatar" class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-extrabold">M</span>
+            <div>
+              <p id="headerUserName" class="text-sm font-extrabold text-slate-900">Member</p>
+              <p id="headerMemberMeta" class="text-xs text-slate-500"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="navigateMemberSubTab('home')" data-msub="home" class="msub-btn px-3 py-1.5 rounded-xl font-extrabold bg-brand text-white">Home</button>
+            <button type="button" onclick="navigateMemberSubTab('tasks')" data-msub="tasks" class="msub-btn px-3 py-1.5 rounded-xl font-extrabold bg-brand-soft text-brand">Tasks</button>
+            <button type="button" onclick="navigateMemberSubTab('balance')" data-msub="balance" class="msub-btn px-3 py-1.5 rounded-xl font-extrabold bg-brand-soft text-brand">Balance</button>
+            <button type="button" onclick="navigateMemberSubTab('history')" data-msub="history" class="msub-btn px-3 py-1.5 rounded-xl font-extrabold bg-brand-soft text-brand">Referral & History</button>
+            <button type="button" onclick="logoutMember()" class="px-3 py-1.5 rounded-xl border border-red-200 text-red-600 font-bold">Logout</button>
+          </div>
+        </div>
+
+        <!-- Member Home -->
+        <div id="msub-home" class="space-y-5">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">New Status</p>
+              <p id="statNewStatus" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">My Balance</p>
+              <p id="statMyBalance" class="text-2xl font-extrabold text-brand mt-1">৳0.00</p>
+            </div>
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">Total Spend</p>
+              <p id="statTotalSpend" class="text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
+            </div>
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">Total Orders</p>
+              <p id="statTotalOrders" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <div class="card-surface p-4">
+              <h3 class="font-extrabold text-sm text-slate-900 mb-3">My Activity</h3>
+              <div id="homeMyActivity" class="space-y-2"></div>
+            </div>
+            <div class="card-surface p-4">
+              <h3 class="font-extrabold text-sm text-slate-900 mb-3">Recent Transactions</h3>
+              <div id="homeTransactions" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Member Tasks -->
+        <div id="msub-tasks" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900">Tasks</h3>
+            <div id="platformFilterBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="allTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Member Balance & Withdrawal -->
+        <div id="msub-balance" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">Available Balance</p>
+              <p id="balAvailable" class="text-2xl font-extrabold text-brand mt-1">৳0.00</p>
+            </div>
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">Pending Balance</p>
+              <p id="balPending" class="text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
+            </div>
+            <div class="card-surface p-4">
+              <p class="text-xs text-slate-500">Reserved Balance</p>
+              <p id="balReserved" class="text-2xl font-extrabold text-slate-900 mt-1">৳0.00</p>
+            </div>
+          </div>
+
+          <div class="card-surface p-5 max-w-xl text-xs">
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">Withdrawal Request</h3>
+            <form id="withdrawalForm" onsubmit="submitWithdrawal(event)" class="space-y-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-2">Select Amount</label>
+                <div id="amountButtons" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+                <input type="hidden" id="selectedWithdrawAmount" required />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-2">Payment Method</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" onclick="selectMethod('bKash')" data-method="bKash" class="method-btn py-2.5 rounded-xl border border-slate-200 font-bold">bKash</button>
+                  <button type="button" onclick="selectMethod('Nagad')" data-method="Nagad" class="method-btn py-2.5 rounded-xl border border-slate-200 font-bold">Nagad</button>
+                  <button type="button" onclick="selectMethod('Rocket')" data-method="Rocket" class="method-btn py-2.5 rounded-xl border border-slate-200 font-bold">Rocket</button>
+                  <button type="button" onclick="selectMethod('Upay')" data-method="Upay" class="method-btn py-2.5 rounded-xl border border-slate-200 font-bold">Upay</button>
+                </div>
+                <input type="hidden" id="selectedWithdrawMethod" required />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Payment Account Number</label>
+                <input id="withdrawAccountNumber" type="text" required pattern="[0-9]{11,14}" placeholder="01XXXXXXXXX"
+                  class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
+              </div>
+              <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-extrabold">Submit Withdrawal Request</button>
+            </form>
+          </div>
+
+          <div class="card-surface p-4 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">My Withdrawal History</h3>
+            <div id="withdrawalHistoryList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Member Referral & History -->
+        <div id="msub-history" class="hidden space-y-5 text-xs">
+          <div class="card-surface p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-extrabold text-slate-900">Share Referral Link</h3>
+              <span id="myReferralCodeBadge" class="px-3 py-1 rounded-full bg-brand-soft text-brand font-extrabold"></span>
+            </div>
+            <p class="text-slate-600 mb-3">
+              বন্ধু এই লিংকে রেজিস্ট্রেশন করে <span class="font-bold text-brand">5</span>টি কাজ সম্পন্ন করলে আপনি <span class="font-bold text-brand">৳40</span> বোনাস পাবেন।
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="myReferralLink" type="text" readonly
+                class="flex-1 rounded-xl border border-orange-200 bg-brand-soft px-3.5 py-2 font-semibold text-slate-800" />
+              <button type="button" onclick="copyReferralLink()" class="btn-primary px-4 py-2 rounded-xl font-bold">Copy Link</button>
+            </div>
+            <div id="referralList" class="mt-4 space-y-2"></div>
+          </div>
+
+          <div class="card-surface p-4">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">Task Submission History</h3>
+            <div id="submissionHistoryList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ADMIN SITE (NO PASSWORD) ==================== -->
+    <section id="workspace-admin" class="hidden space-y-6">
+      <div class="card-surface p-4 bg-brand-soft/80 border-orange-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wide text-brand">ADMIN SITE • NO PASSWORD</span>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+            কাজ অ্যাড, মেম্বারদের টাকা ও ইউজার আইডি এবং উত্তোলন ইতিহাস ম্যানেজমেন্ট
+          </h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="addSampleMember()"
+            class="px-3 py-1.5 rounded-xl bg-white border border-orange-200 text-xs font-bold text-slate-700 hover:bg-orange-50">
+            + Sample Member
+          </button>
+          <button type="button" onclick="renderEverything()"
+            class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-extrabold">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">মোট মেম্বার</p>
+          <p id="admStatMembers" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">সক্রিয় কাজ</p>
+          <p id="admStatTasks" class="text-2xl font-extrabold text-brand mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">মেম্বারদের মোট ব্যালেন্স</p>
+          <p id="admStatTotalBalance" class="text-2xl font-extrabold text-brand mt-1">৳0.00</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">মোট উত্তোলন ইতিহাস</p>
+          <p id="admStatWithdrawals" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminSubTab('tasks')" data-asub="tasks"
+          class="asub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-brand text-white">
+          কাজ অ্যাড ও ম্যানেজ
         </button>
-
-        <button type="button" onclick="navigateTab('tasks')" data-nav="tasks" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-          </svg>
-          <span>Tasks</span>
+        <button type="button" onclick="switchAdminSubTab('members')" data-asub="members"
+          class="asub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">
+          মেম্বারদের টাকা ও ইউজার আইডি
         </button>
-
-        <button type="button" onclick="navigateTab('balance')" data-nav="balance" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V9a2 2 0 012-2zm13 6h4"/>
-          </svg>
-          <span>Balance</span>
+        <button type="button" onclick="switchAdminSubTab('withdrawals')" data-asub="withdrawals"
+          class="asub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">
+          মেম্বারদের উত্তোলন ইতিহাস
         </button>
-
-        <button type="button" onclick="navigateTab('history')" data-nav="history" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span>History</span>
-        </button>
-
-        <button type="button" onclick="navigateTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
-          <span>Profile</span>
+        <button type="button" onclick="switchAdminSubTab('proofs')" data-asub="proofs"
+          class="asub-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">
+          কাজের প্রমাণ অনুমোদন
         </button>
       </div>
-    </nav>
-  </div>
 
-  <!-- ==================== SUBMIT PROOF MODAL ==================== -->
+      <!-- Admin: Tasks -->
+      <div id="asub-tasks" class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+        <form onsubmit="handleAddTask(event)" class="card-surface p-5 space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">নতুন কাজ অ্যাড করুন</h2>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">প্ল্যাটফর্ম</label>
+            <select id="newTaskPlatform" class="w-full rounded-xl border border-slate-200 px-3 py-2 bg-white">
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>YouTube</option>
+              <option>Telegram</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">কাজের শিরোনাম</label>
+            <input id="newTaskTitle" type="text" required placeholder="যেমন: TikTok Follow & Like"
+              class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">রিওয়ার্ড টাকা (৳)</label>
+            <input id="newTaskReward" type="number" step="0.5" min="0" required placeholder="10"
+              class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">কাজের লিংক</label>
+            <input id="newTaskLink" type="url" required placeholder="https://..."
+              class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">কাজের নির্দেশনা</label>
+            <textarea id="newTaskInstructions" rows="3" required placeholder="কাজটি কীভাবে করতে হবে..."
+              class="w-full rounded-xl border border-slate-200 px-3 py-2"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full py-2.5 rounded-xl font-extrabold">কাজ পাবলিশ করুন</button>
+        </form>
+
+        <div class="card-surface p-5 lg:col-span-2 space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">সব কাজসমূহ</h2>
+          <div id="admTaskList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Admin: Members Balance & User IDs -->
+      <div id="asub-members" class="hidden card-surface p-5 space-y-4 text-xs">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের টাকা, ইউজার আইডি ও রেফারেল তথ্য</h2>
+          <p class="text-slate-500">প্রতিটি মেম্বারের User ID / Username, নাম, রেফারেল কোড ও ব্যালেন্স নিচে দেখানো হয়েছে।</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-orange-100 text-slate-500">
+                <th class="py-2.5 pr-3">User ID / Username</th>
+                <th class="py-2.5 pr-3">নাম</th>
+                <th class="py-2.5 pr-3">Referral Code</th>
+                <th class="py-2.5 pr-3">Available টাকা (৳)</th>
+                <th class="py-2.5 pr-3">Pending / Reserved</th>
+                <th class="py-2.5 pr-3">টাকা যোগ/কমান</th>
+              </tr>
+            </thead>
+            <tbody id="admMembersTableBody" class="divide-y divide-orange-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Withdrawal History -->
+      <div id="asub-withdrawals" class="hidden card-surface p-5 space-y-3 text-xs">
+        <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের উত্তোলন ইতিহাস (Withdrawal History)</h2>
+        <div id="admWithdrawalsBox" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Admin: Proof Approvals -->
+      <div id="asub-proofs" class="hidden card-surface p-5 space-y-3 text-xs">
+        <h2 class="text-sm font-extrabold text-slate-900">কাজের প্রমাণ অনুমোদন (৫টি কাজ Approve হলে ৳40 রেফারেল বোনাস)</h2>
+        <div id="admProofsBox" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Proof Modal -->
   <div id="proofModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
     <div class="card-surface w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -492,27 +517,30 @@
         <button type="button" onclick="closeProofModal()" class="text-slate-500 font-bold">✕</button>
       </div>
       <p id="modalTaskInstructions" class="text-xs text-slate-600 whitespace-pre-line bg-brand-soft p-3 rounded-xl"></p>
-      <a id="modalTaskLink" href="#" target="_blank" rel="noopener noreferrer"
-        class="inline-block text-xs font-bold text-brand underline">Open Task Link ↗</a>
-
+      <a id="modalTaskLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-brand underline">Open Task Link ↗</a>
       <form id="proofForm" onsubmit="submitTaskProof(event)" class="space-y-3">
         <input type="hidden" id="proofTaskId" />
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Screenshot Proof (JPG, PNG, WEBP)</label>
-          <input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp" required
-            class="w-full rounded-xl border border-slate-200 p-2 text-xs" />
+          <input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp" required class="w-full rounded-xl border border-slate-200 p-2 text-xs" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Note / Profile Link (Optional)</label>
-          <input id="proofNote" type="text"
-            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-brand focus:outline-none" />
+          <input id="proofNote" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-brand focus:outline-none" />
         </div>
-        <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold">
-          Submit Proof
-        </button>
+        <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold">Submit Proof</button>
       </form>
     </div>
   </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-orange-100 md:hidden">
+    <div class="grid grid-cols-3 h-14 text-xs font-extrabold">
+      <button type="button" onclick="switchWorkspace('public')" class="text-brand">Public</button>
+      <button type="button" onclick="switchWorkspace('member')" class="text-slate-700">Member</button>
+      <button type="button" onclick="switchWorkspace('admin')" class="text-slate-700">Admin</button>
+    </div>
+  </nav>
 
   <script>
     const STORAGE_KEY = 'income_tasks_shared_store_v1';
@@ -521,23 +549,12 @@
     const REFERRAL_REQUIRED_TASKS = 5;
     const REFERRAL_REWARD_AMOUNT = 40;
 
-    const PLATFORM_ICONS = {
-      TikTok: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
-      Facebook: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
-      Instagram: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
-      YouTube: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
-      Telegram: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>`
-    };
-
     let selectedPlatform = 'ALL';
-    let warmCream = true;
 
     function getStore() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        try {
-          return JSON.parse(raw);
-        } catch (e) {}
+        try { return JSON.parse(raw); } catch (e) {}
       }
       const initial = {
         members: [],
@@ -552,16 +569,13 @@
         submissions: [],
         withdrawals: [],
         transactions: [],
-        notices: [],
-        reviews: [],
-        expenses: [],
-        auditLogs: [],
+        notices: [
+          { id: 1, title: 'স্বাগতম INCOME TASKS-এ', content: 'Public Site, Member Portal ও Admin Site একই সিস্টেমে যুক্ত রয়েছে।', is_active: true }
+        ],
         settings: {
-          website_name: 'INCOME TASKS',
           referral_required_tasks: REFERRAL_REQUIRED_TASKS,
           referral_reward_amount: REFERRAL_REWARD_AMOUNT,
-          withdrawal_amounts: [800, 1300, 2100, 4300, 5400],
-          support_telegram: '@dihan_24_7'
+          withdrawal_amounts: [800, 1300, 2100, 4300, 5400]
         }
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
@@ -572,40 +586,50 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
     }
 
-    function generateUniqueReferralCode(username, existingMembers) {
-      const cleanUser = username.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6) || 'USER';
-      let code = '';
-      do {
-        const uniquePart = `${Date.now().toString(36).slice(-3).toUpperCase()}${Math.floor(100 + Math.random() * 900)}`;
-        code = `IT-${cleanUser}-${uniquePart}`;
-      } while (existingMembers.some((m) => m.referral_code === code) || SPECIAL_REFERRAL_CODES.includes(code));
-      return code;
-    }
-
-    function buildSiteReferralLink(referralCode) {
-      const siteBase = `${window.location.origin}${window.location.pathname}`;
-      return `${siteBase}?ref=${encodeURIComponent(referralCode)}`;
-    }
-
     function showToast(msg, isError = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.className = `fixed top-4 right-4 z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg ${isError ? 'bg-red-600' : 'bg-brand'}`;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function switchAuthTab(mode) {
-      const isLogin = mode === 'login';
+    function switchWorkspace(mode, authTab = null) {
+      ['public', 'member', 'admin'].forEach((m) => {
+        document.getElementById(`workspace-${m}`).classList.toggle('hidden', m !== mode);
+      });
+      const activeCls = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand text-white shadow-sm';
+      const idleCls = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-brand-soft border border-orange-200 text-brand';
+      document.getElementById('topBtnPublic').className = mode === 'public' ? activeCls : idleCls;
+      document.getElementById('topBtnMember').className = mode === 'member' ? activeCls : idleCls;
+      document.getElementById('topBtnAdmin').className = mode === 'admin' ? activeCls : idleCls;
+
+      if (authTab) switchAuthTab(authTab);
+      renderEverything();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
       document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
       document.getElementById('registerForm').classList.toggle('hidden', isLogin);
       document.getElementById('tabLogin').className = isLogin
-        ? 'py-2 rounded-lg text-sm font-bold bg-brand text-white shadow-sm'
-        : 'py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-brand';
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-brand text-white'
+        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600';
       document.getElementById('tabRegister').className = !isLogin
-        ? 'py-2 rounded-lg text-sm font-bold bg-brand text-white shadow-sm'
-        : 'py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-brand';
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-brand text-white'
+        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600';
+    }
+
+    function generateUniqueReferralCode(username, existingMembers) {
+      const cleanUser = username.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6) || 'USER';
+      let code = '';
+      do {
+        const part = `${Date.now().toString(36).slice(-3).toUpperCase()}${Math.floor(100 + Math.random() * 900)}`;
+        code = `IT-${cleanUser}-${part}`;
+      } while (existingMembers.some((m) => m.referral_code === code) || SPECIAL_REFERRAL_CODES.includes(code));
+      return code;
     }
 
     function handleRegister(e) {
@@ -623,12 +647,9 @@
 
       let referredByMember = null;
       let referredByCode = null;
-
       if (inputRefCode) {
         referredByMember = store.members.find((m) => m.referral_code.toUpperCase() === inputRefCode) || null;
-        const isSpecialCode = SPECIAL_REFERRAL_CODES.includes(inputRefCode);
-
-        if (!referredByMember && !isSpecialCode) {
+        if (!referredByMember && !SPECIAL_REFERRAL_CODES.includes(inputRefCode)) {
           return showToast('প্রদত্ত Referral Code সঠিক নয়', true);
         }
         referredByCode = inputRefCode;
@@ -660,9 +681,8 @@
       store.members.push(newMember);
       saveStore(store);
       localStorage.setItem(SESSION_KEY, String(newMember.id));
-      window.history.replaceState({}, document.title, window.location.pathname);
-      showToast(`অ্যাকাউন্ট তৈরি হয়েছে! আপনার আলাদা রেফারেল কোড: ${uniqueRefCode}`);
-      openDashboard();
+      showToast(`অ্যাকাউন্ট তৈরি হয়েছে! কোড: ${uniqueRefCode}`);
+      renderEverything();
     }
 
     function handleLogin(e) {
@@ -670,219 +690,32 @@
       const store = getStore();
       const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
-
-      const member = store.members.find(
-        (m) => (m.username === identifier || m.email === identifier) && m.password === password
-      );
-
-      if (!member) {
-        return showToast('Username/Email অথবা Password সঠিক নয়', true);
-      }
-      if (member.account_status === 'suspended') {
-        return showToast('আপনার অ্যাকাউন্টটি স্থগিত করা হয়েছে', true);
-      }
-
+      const member = store.members.find((m) => (m.username === identifier || m.email === identifier) && m.password === password);
+      if (!member) return showToast('Username/Email অথবা Password সঠিক নয়', true);
       localStorage.setItem(SESSION_KEY, String(member.id));
       showToast('সফলভাবে লগইন হয়েছে');
-      openDashboard();
+      renderEverything();
     }
 
-    function logout() {
+    function logoutMember() {
       localStorage.removeItem(SESSION_KEY);
-      document.getElementById('memberApp').classList.add('hidden');
-      document.getElementById('authView').classList.remove('hidden');
+      renderEverything();
     }
 
     function getCurrentMember(store) {
-      const activeId = localStorage.getItem(SESSION_KEY);
-      if (!activeId) return null;
-      return store.members.find((m) => String(m.id) === String(activeId)) || null;
+      const id = localStorage.getItem(SESSION_KEY);
+      if (!id) return null;
+      return store.members.find((m) => String(m.id) === String(id)) || null;
     }
 
-    function openDashboard() {
-      const store = getStore();
-      const member = getCurrentMember(store);
-      if (!member) {
-        document.getElementById('authView').classList.remove('hidden');
-        document.getElementById('memberApp').classList.add('hidden');
-        return;
-      }
-      document.getElementById('authView').classList.add('hidden');
-      document.getElementById('memberApp').classList.remove('hidden');
-      renderAll();
-    }
-
-    function toggleSideDrawer() {
-      document.getElementById('sideDrawer').classList.toggle('hidden');
-    }
-
-    function toggleThemeAccent() {
-      warmCream = !warmCream;
-      document.body.style.backgroundColor = warmCream ? '#FFFBF7' : '#FFFFFF';
-    }
-
-    function navigateTab(tabName) {
-      ['home', 'tasks', 'balance', 'history', 'profile'].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+    function navigateMemberSubTab(tab) {
+      ['home', 'tasks', 'balance', 'history'].forEach((t) => {
+        document.getElementById(`msub-${t}`).classList.toggle('hidden', t !== tab);
       });
-      document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
-        const active = btn.dataset.nav === tabName;
-        btn.className = `bottom-nav-btn flex flex-col items-center justify-center gap-1 ${active ? 'text-brand' : 'text-slate-500'}`;
+      document.querySelectorAll('.msub-btn').forEach((btn) => {
+        const active = btn.dataset.msub === tab;
+        btn.className = `msub-btn px-3 py-1.5 rounded-xl font-extrabold ${active ? 'bg-brand text-white' : 'bg-brand-soft text-brand'}`;
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderAll() {
-      const store = getStore();
-      const profile = getCurrentMember(store);
-      if (!profile) return;
-
-      const mySubs = store.submissions.filter((s) => s.user_id === profile.id);
-      const myWithdrawals = store.withdrawals.filter((w) => w.user_id === profile.id);
-      const myTransactions = store.transactions.filter((t) => t.user_id === profile.id);
-      const myReferrals = store.members.filter(
-        (m) => m.referred_by_id === profile.id || m.referred_by_code === profile.referral_code
-      );
-      const activeTasks = store.tasks.filter((t) => t.is_active);
-      const activeNotices = store.notices.filter((n) => n.is_active);
-
-      document.getElementById('headerUserName').textContent = profile.full_name;
-      document.getElementById('headerAvatar').textContent = (profile.full_name || 'M').charAt(0).toUpperCase();
-
-      const pendingSubs = mySubs.filter((s) => s.status === 'pending').length;
-      document.getElementById('statNewStatus').textContent = pendingSubs;
-      document.getElementById('statMyBalance').textContent = `৳${Number(profile.available_balance).toFixed(2)}`;
-      document.getElementById('statTotalSpend').textContent = `৳${Number(profile.total_spend).toFixed(2)}`;
-      document.getElementById('statTotalOrders').textContent = profile.total_orders;
-
-      document.getElementById('balAvailable').textContent = `৳${Number(profile.available_balance).toFixed(2)}`;
-      document.getElementById('balPending').textContent = `৳${Number(profile.pending_balance).toFixed(2)}`;
-      document.getElementById('balReserved').textContent = `৳${Number(profile.reserved_balance).toFixed(2)}`;
-
-      const allowedOrder = ['TikTok', 'Facebook', 'Instagram', 'YouTube', 'Telegram'];
-      const sortedPlatforms = allowedOrder
-        .map((name) => store.platforms.find((p) => p.name === name))
-        .filter(Boolean);
-
-      document.getElementById('platformsGrid').innerHTML = sortedPlatforms.map((p) => `
-        <div class="card-surface p-4 flex flex-col items-center text-center justify-between">
-          <div class="w-12 h-12 rounded-2xl bg-brand-soft flex items-center justify-center mb-2.5">
-            ${PLATFORM_ICONS[p.name] || ''}
-          </div>
-          <div class="font-extrabold text-sm text-slate-900">${p.name}</div>
-          <div class="text-xs font-bold text-brand mt-1">${p.name === 'YouTube' && Number(p.rate) === 0 ? 'Admin Set' : `৳${Number(p.rate).toFixed(2)}`}</div>
-          <button type="button" onclick="filterTasksByPlatform('${p.name}')"
-            class="btn-primary mt-3 w-full py-2 rounded-xl text-xs font-bold">
-            View Tasks
-          </button>
-        </div>
-      `).join('');
-
-      document.getElementById('homeAvailableTasks').innerHTML = activeTasks.length
-        ? activeTasks.slice(0, 4).map((t) => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-soft/60">
-            <div class="pr-2">
-              <p class="font-bold text-slate-900">${t.title}</p>
-              <p class="text-[11px] text-slate-500">${t.platform_name} • ৳${Number(t.reward_amount).toFixed(2)}</p>
-            </div>
-            <button type="button" onclick="openProofModal(${t.id})"
-              class="btn-primary px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">Do Task</button>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">অ্যাডমিন প্যানেল থেকে কাজ যুক্ত হলে এখানে দেখা যাবে।</p>';
-
-      document.getElementById('homeLatestTasks').innerHTML = activeTasks.length
-        ? activeTasks.slice(0, 4).map((t) => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl border border-orange-100">
-            <span class="font-semibold text-slate-800 truncate pr-2">${t.title}</span>
-            <span class="font-extrabold text-brand shrink-0">৳${Number(t.reward_amount).toFixed(2)}</span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">কোনো নতুন কাজ এখনো যুক্ত হয়নি।</p>';
-
-      document.getElementById('homeNotices').innerHTML = activeNotices.length
-        ? activeNotices.slice(0, 4).map((n) => `
-          <div class="p-2.5 rounded-xl bg-orange-50/70">
-            <p class="font-bold text-slate-900">${n.title}</p>
-            <p class="text-slate-600 mt-0.5">${n.content}</p>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">কোনো নতুন নোটিশ নেই।</p>';
-
-      document.getElementById('homeMyActivity').innerHTML = mySubs.length
-        ? mySubs.slice(0, 5).map((s) => `
-          <div class="flex items-center justify-between py-2 border-b border-orange-50 last:border-0">
-            <span class="font-semibold text-slate-800">${s.task_title}</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-soft text-brand">${s.status}</span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">এখনো কোনো কাজের অ্যাক্টিভিটি নেই।</p>';
-
-      document.getElementById('homeTransactions').innerHTML = myTransactions.length
-        ? myTransactions.slice(0, 5).map((tx) => `
-          <div class="flex items-center justify-between py-2 border-b border-orange-50 last:border-0">
-            <div>
-              <p class="font-semibold text-slate-800">${tx.description}</p>
-              <p class="text-[11px] text-slate-400">${tx.status}</p>
-            </div>
-            <span class="font-extrabold text-brand">৳${Number(tx.amount).toFixed(2)}</span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">কোনো লেনদেন নেই।</p>';
-
-      renderTasksTab(store, mySubs);
-      renderWithdrawalAmounts(store.settings?.withdrawal_amounts);
-      renderWithdrawals(myWithdrawals);
-      renderReferrals(profile, myReferrals);
-      renderSubmissions(mySubs);
-      renderProfile(profile, myReferrals.length);
-    }
-
-    function filterTasksByPlatform(platformName) {
-      selectedPlatform = platformName;
-      navigateTab('tasks');
-      renderAll();
-    }
-
-    function renderTasksTab(store, mySubs) {
-      const filterNames = ['ALL', ...store.platforms.map((p) => p.name)];
-      document.getElementById('platformFilterBar').innerHTML = filterNames.map((name) => `
-        <button type="button" onclick="selectedPlatform='${name}'; renderAll();"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedPlatform === name ? 'bg-brand text-white' : 'bg-white border border-orange-200 text-slate-700'}">
-          ${name}
-        </button>
-      `).join('');
-
-      const activeTasks = store.tasks.filter((t) => t.is_active);
-      const filtered = selectedPlatform === 'ALL'
-        ? activeTasks
-        : activeTasks.filter((t) => t.platform_name === selectedPlatform);
-
-      document.getElementById('allTasksList').innerHTML = filtered.length
-        ? filtered.map((t) => {
-          const existingSub = mySubs.find((s) => s.task_id === t.id);
-          return `
-            <div class="card-surface p-4 flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[11px] font-bold">${t.platform_name}</span>
-                  <span class="text-sm font-extrabold text-brand">৳${Number(t.reward_amount).toFixed(2)}</span>
-                </div>
-                <h4 class="font-extrabold text-sm text-slate-900 mt-2">${t.title}</h4>
-                <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${t.instructions}</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-orange-50">
-                <a href="${t.task_link}" target="_blank" rel="noopener noreferrer"
-                  class="text-xs font-bold text-brand underline">Task Link ↗</a>
-                ${existingSub
-                  ? `<span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Status: ${existingSub.status}</span>`
-                  : `<button type="button" onclick="openProofModal(${t.id})" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Submit Proof</button>`
-                }
-              </div>
-            </div>
-          `;
-        }).join('')
-        : '<div class="card-surface p-6 text-center text-xs text-slate-500 col-span-2">এই প্ল্যাটফর্মে এখনো কোনো কাজ যুক্ত করা হয়নি।</div>';
     }
 
     function openProofModal(taskId) {
@@ -910,14 +743,15 @@
       e.preventDefault();
       const store = getStore();
       const profile = getCurrentMember(store);
+      if (!profile) return showToast('আগে Member Portal-এ লগইন করুন', true);
       const taskId = Number(document.getElementById('proofTaskId').value);
       const task = store.tasks.find((t) => t.id === taskId);
       const fileInput = document.getElementById('proofFile');
-      if (!task || !profile || !fileInput.files.length) return;
+      if (!task || !fileInput.files.length) return;
 
       if (store.submissions.some((s) => s.task_id === taskId && s.user_id === profile.id)) {
         closeProofModal();
-        return showToast('আপনি এই কাজের প্রমাণ আগেই জমা দিয়েছেন', true);
+        return showToast('এই কাজের প্রমাণ আগেই জমা দিয়েছেন', true);
       }
 
       const reader = new FileReader();
@@ -937,34 +771,20 @@
           reward_credited: false,
           created_at: new Date().toISOString()
         });
-
-        profile.pending_balance = Number(profile.pending_balance) + Number(task.reward_amount);
+        profile.pending_balance = Number(profile.pending_balance || 0) + Number(task.reward_amount);
         saveStore(store);
         closeProofModal();
-        showToast('প্রমাণ সফলভাবে জমা হয়েছে (Pending)');
-        renderAll();
+        showToast('প্রমাণ জমা হয়েছে (Pending)');
+        renderEverything();
       };
       reader.readAsDataURL(fileInput.files[0]);
-    }
-
-    function renderWithdrawalAmounts(amountsList) {
-      const amounts = Array.isArray(amountsList) && amountsList.length
-        ? amountsList
-        : [800, 1300, 2100, 4300, 5400];
-
-      document.getElementById('amountButtons').innerHTML = amounts.map((amt) => `
-        <button type="button" onclick="selectAmount(${amt})" data-amt="${amt}"
-          class="amt-btn py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold text-slate-800">
-          ৳${amt}
-        </button>
-      `).join('');
     }
 
     function selectAmount(amt) {
       document.getElementById('selectedWithdrawAmount').value = amt;
       document.querySelectorAll('.amt-btn').forEach((btn) => {
         const active = Number(btn.dataset.amt) === Number(amt);
-        btn.className = `amt-btn py-2.5 rounded-xl border text-xs font-extrabold ${active ? 'bg-brand text-white border-brand' : 'border-slate-200 text-slate-800'}`;
+        btn.className = `amt-btn py-2.5 rounded-xl border font-extrabold ${active ? 'bg-brand text-white border-brand' : 'border-slate-200 text-slate-800'}`;
       });
     }
 
@@ -972,7 +792,7 @@
       document.getElementById('selectedWithdrawMethod').value = method;
       document.querySelectorAll('.method-btn').forEach((btn) => {
         const active = btn.dataset.method === method;
-        btn.className = `method-btn py-2.5 rounded-xl border text-xs font-bold ${active ? 'bg-brand text-white border-brand' : 'border-slate-200 text-slate-800'}`;
+        btn.className = `method-btn py-2.5 rounded-xl border font-bold ${active ? 'bg-brand text-white border-brand' : 'border-slate-200 text-slate-800'}`;
       });
     }
 
@@ -980,23 +800,19 @@
       e.preventDefault();
       const store = getStore();
       const profile = getCurrentMember(store);
+      if (!profile) return;
       const amount = Number(document.getElementById('selectedWithdrawAmount').value);
       const method = document.getElementById('selectedWithdrawMethod').value;
       const accountNumber = document.getElementById('withdrawAccountNumber').value.trim();
 
-      if (!amount || !method) {
-        return showToast('নির্ধারিত অ্যামাউন্ট ও পেমেন্ট মেথড নির্বাচন করুন', true);
-      }
-      if (Number(profile.available_balance) < amount) {
-        return showToast('পর্যাপ্ত Available Balance নেই', true);
-      }
+      if (!amount || !method) return showToast('অ্যামাউন্ট ও পেমেন্ট মেথড নির্বাচন করুন', true);
+      if (Number(profile.available_balance || 0) < amount) return showToast('পর্যাপ্ত Available Balance নেই', true);
 
       profile.available_balance = Number(profile.available_balance) - amount;
-      profile.reserved_balance = Number(profile.reserved_balance) + amount;
+      profile.reserved_balance = Number(profile.reserved_balance || 0) + amount;
 
-      const wdId = Date.now();
       store.withdrawals.unshift({
-        id: wdId,
+        id: Date.now(),
         user_id: profile.id,
         user_name: profile.full_name,
         username: profile.username,
@@ -1019,102 +835,401 @@
 
       saveStore(store);
       document.getElementById('withdrawalForm').reset();
-      showToast('উত্তোলন আবেদন জমা হয়েছে এবং ব্যালেন্স রিজার্ভ হয়েছে');
-      renderAll();
-    }
-
-    function renderWithdrawals(withdrawals) {
-      document.getElementById('withdrawalHistoryList').innerHTML = withdrawals.length
-        ? withdrawals.map((w) => `
-          <div class="flex items-center justify-between p-3 rounded-xl border border-orange-100">
-            <div>
-              <p class="font-extrabold text-slate-900">৳${Number(w.amount).toFixed(2)} • ${w.payment_method}</p>
-              <p class="text-[11px] text-slate-500">${w.account_number}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-brand-soft text-brand font-bold">${w.status}</span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">কোনো উত্তোলনের রেকর্ড নেই।</p>';
-    }
-
-    function renderReferrals(profile, referrals) {
-      const shareUrl = buildSiteReferralLink(profile.referral_code);
-      document.getElementById('myReferralCodeBadge').textContent = `Code: ${profile.referral_code}`;
-      document.getElementById('myReferralLink').value = shareUrl;
-
-      document.getElementById('referralList').innerHTML = referrals.length
-        ? referrals.map((r) => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-soft/60">
-            <div>
-              <p class="font-bold text-slate-800">${r.full_name} (@${r.username})</p>
-              <p class="text-[11px] text-slate-500">Completed Tasks: ${r.total_approved_tasks}/${REFERRAL_REQUIRED_TASKS}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.referral_reward_claimed ? 'bg-green-100 text-green-700' : 'bg-white text-brand'}">
-              ${r.referral_reward_claimed ? '৳40 Bonus Paid' : 'In Progress'}
-            </span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">এখনো আপনার রেফারেল লিংক দিয়ে কেউ যুক্ত হয়নি।</p>';
+      showToast('উত্তোলন আবেদন জমা হয়েছে');
+      renderEverything();
     }
 
     function copyReferralLink() {
       const input = document.getElementById('myReferralLink');
       input.select();
-      input.setSelectionRange(0, 99999);
       navigator.clipboard?.writeText(input.value);
-      showToast('সাইটের রেফারেল লিংক কপি হয়েছে');
+      showToast('রেফারেল লিংক কপি হয়েছে');
     }
 
-    function renderSubmissions(submissions) {
-      document.getElementById('submissionHistoryList').innerHTML = submissions.length
-        ? submissions.map((s) => `
-          <div class="flex items-center justify-between p-3 rounded-xl border border-orange-100">
-            <div>
-              <p class="font-bold text-slate-900">${s.task_title} (${s.platform_name})</p>
-              <p class="text-[11px] text-slate-500">Reward: ৳${Number(s.reward_amount).toFixed(2)}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-brand-soft text-brand font-bold">${s.status}</span>
-          </div>
-        `).join('')
-        : '<p class="text-slate-400">কোনো কাজের ইতিহাস নেই।</p>';
+    function switchAdminSubTab(tab) {
+      ['tasks', 'members', 'withdrawals', 'proofs'].forEach((t) => {
+        document.getElementById(`asub-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.asub-btn').forEach((btn) => {
+        const active = btn.dataset.asub === tab;
+        btn.className = `asub-btn px-4 py-2 rounded-xl text-xs font-extrabold ${active ? 'bg-brand text-white' : 'bg-white border border-orange-200 text-slate-700'}`;
+      });
     }
 
-    function renderProfile(profile, referralCount) {
-      const items = [
-        ['নাম', profile.full_name],
-        ['Username', profile.username],
-        ['Member ID', profile.member_code],
-        ['Unique Referral Code', profile.referral_code],
-        ['Referred By Code', profile.referred_by_code || 'None'],
-        ['Referral Count', referralCount],
-        ['Account Status', profile.account_status],
-        ['Total Approved Tasks', profile.total_approved_tasks],
-        ['Total Earnings', `৳${Number(profile.total_earnings).toFixed(2)}`],
-        ['Available Balance', `৳${Number(profile.available_balance).toFixed(2)}`],
-        ['Pending Balance', `৳${Number(profile.pending_balance).toFixed(2)}`],
-        ['Registration Date', new Date(profile.created_at).toLocaleDateString()]
-      ];
-      document.getElementById('profileDetailsGrid').innerHTML = items.map(([label, val]) => `
-        <div class="p-3 rounded-xl bg-brand-soft/60">
-          <p class="text-[11px] text-slate-500">${label}</p>
-          <p class="font-extrabold text-slate-900 mt-0.5">${val}</p>
+    function addSampleMember() {
+      const store = getStore();
+      const idx = store.members.length + 1;
+      store.members.push({
+        id: Date.now(),
+        member_code: `IT-${100000 + idx}`,
+        full_name: `Member ${idx}`,
+        username: `member_${idx}`,
+        email: `member${idx}@incometasks.local`,
+        password: 'password123',
+        account_status: 'active',
+        referral_code: `IT-MEM${idx}-100`,
+        referred_by_id: null,
+        referred_by_code: 'MAHI_24',
+        referral_reward_claimed: false,
+        available_balance: 250,
+        pending_balance: 0,
+        reserved_balance: 0,
+        total_earnings: 250,
+        total_spend: 0,
+        total_orders: 0,
+        total_approved_tasks: 0,
+        created_at: new Date().toISOString()
+      });
+      saveStore(store);
+      showToast('নমুনা মেম্বার যুক্ত হয়েছে');
+      renderEverything();
+    }
+
+    function handleAddTask(e) {
+      e.preventDefault();
+      const store = getStore();
+      store.tasks.unshift({
+        id: Date.now(),
+        platform_name: document.getElementById('newTaskPlatform').value,
+        title: document.getElementById('newTaskTitle').value.trim(),
+        reward_amount: Number(document.getElementById('newTaskReward').value),
+        task_link: document.getElementById('newTaskLink').value.trim(),
+        instructions: document.getElementById('newTaskInstructions').value.trim(),
+        is_active: true
+      });
+      saveStore(store);
+      e.target.reset();
+      showToast('নতুন কাজ যুক্ত হয়েছে');
+      renderEverything();
+    }
+
+    function toggleTask(id) {
+      const store = getStore();
+      const t = store.tasks.find((x) => x.id === id);
+      if (t) {
+        t.is_active = !t.is_active;
+        saveStore(store);
+        renderEverything();
+      }
+    }
+
+    function removeTask(id) {
+      const store = getStore();
+      store.tasks = store.tasks.filter((x) => x.id !== id);
+      saveStore(store);
+      showToast('কাজ মুছে ফেলা হয়েছে');
+      renderEverything();
+    }
+
+    function adjustMemberMoney(memberId, delta) {
+      const store = getStore();
+      const m = store.members.find((u) => u.id === memberId);
+      if (!m) return;
+      m.available_balance = Math.max(0, Number(m.available_balance || 0) + Number(delta));
+      if (delta > 0) m.total_earnings = Number(m.total_earnings || 0) + Number(delta);
+      store.transactions.unshift({
+        id: Date.now(),
+        user_id: m.id,
+        type: 'admin_adjust',
+        amount: Math.abs(delta),
+        status: 'approved',
+        description: delta > 0 ? `Admin added ৳${delta}` : `Admin deducted ৳${Math.abs(delta)}`,
+        created_at: new Date().toISOString()
+      });
+      saveStore(store);
+      showToast(`${m.username}-এর ব্যালেন্স আপডেট হয়েছে`);
+      renderEverything();
+    }
+
+    function setWithdrawalStatus(wdId, status) {
+      const store = getStore();
+      const wd = store.withdrawals.find((w) => w.id === wdId);
+      if (!wd || wd.status !== 'pending') return;
+      const m = store.members.find((u) => u.id === wd.user_id);
+
+      wd.status = status;
+      if (m) {
+        m.reserved_balance = Math.max(0, Number(m.reserved_balance || 0) - Number(wd.amount));
+        if (status === 'paid') {
+          m.total_spend = Number(m.total_spend || 0) + Number(wd.amount);
+          m.total_orders = Number(m.total_orders || 0) + 1;
+        } else if (status === 'rejected') {
+          m.available_balance = Number(m.available_balance || 0) + Number(wd.amount);
+        }
+      }
+      saveStore(store);
+      showToast(`উত্তোলন স্ট্যাটাস: ${status}`);
+      renderEverything();
+    }
+
+    function decideProof(subId, decision) {
+      const store = getStore();
+      const sub = store.submissions.find((s) => s.id === subId);
+      if (!sub || sub.status !== 'pending') return;
+      const member = store.members.find((m) => m.id === sub.user_id);
+      if (!member) return;
+
+      sub.status = decision;
+      const reward = Number(sub.reward_amount || 0);
+      member.pending_balance = Math.max(0, Number(member.pending_balance || 0) - reward);
+
+      if (decision === 'approved' && !sub.reward_credited) {
+        sub.reward_credited = true;
+        member.available_balance = Number(member.available_balance || 0) + reward;
+        member.total_earnings = Number(member.total_earnings || 0) + reward;
+        member.total_approved_tasks = Number(member.total_approved_tasks || 0) + 1;
+
+        store.transactions.unshift({
+          id: Date.now(),
+          user_id: member.id,
+          type: 'task_reward',
+          amount: reward,
+          status: 'approved',
+          description: `Approved Task: ${sub.task_title}`,
+          created_at: new Date().toISOString()
+        });
+
+        const reqTasks = Number(store.settings?.referral_required_tasks || REFERRAL_REQUIRED_TASKS);
+        const refBonus = Number(store.settings?.referral_reward_amount || REFERRAL_REWARD_AMOUNT);
+        if (member.total_approved_tasks >= reqTasks && !member.referral_reward_claimed) {
+          member.referral_reward_claimed = true;
+          const referrer = store.members.find(
+            (u) => u.id === member.referred_by_id || (member.referred_by_code && u.referral_code === member.referred_by_code)
+          );
+          if (referrer) {
+            referrer.available_balance = Number(referrer.available_balance || 0) + refBonus;
+            referrer.total_earnings = Number(referrer.total_earnings || 0) + refBonus;
+            store.transactions.unshift({
+              id: Date.now() + 1,
+              user_id: referrer.id,
+              type: 'referral_bonus',
+              amount: refBonus,
+              status: 'approved',
+              description: `Referral Bonus from @${member.username} (${reqTasks} tasks)`,
+              created_at: new Date().toISOString()
+            });
+          }
+        }
+      }
+      saveStore(store);
+      showToast(`প্রমাণ ${decision} হয়েছে`);
+      renderEverything();
+    }
+
+    function renderEverything() {
+      const store = getStore();
+      const activeTasks = (store.tasks || []).filter((t) => t.is_active !== false);
+      const members = store.members || [];
+      const withdrawals = store.withdrawals || [];
+      const submissions = store.submissions || [];
+      const notices = (store.notices || []).filter((n) => n.is_active !== false);
+      const platforms = store.platforms || [];
+
+      // Public
+      document.getElementById('pubActiveTasksCount').textContent = activeTasks.length;
+      document.getElementById('pubMembersCount').textContent = members.length;
+      document.getElementById('pubRefRuleText').textContent = `${store.settings?.referral_required_tasks || 5} = ৳${store.settings?.referral_reward_amount || 40}`;
+
+      document.getElementById('pubPlatformsGrid').innerHTML = platforms.map((p) => `
+        <div class="card-surface p-4 text-center">
+          <div class="font-extrabold text-sm text-slate-900">${p.name}</div>
+          <div class="text-xs font-bold text-brand mt-1">${p.name === 'YouTube' && Number(p.rate) === 0 ? 'Admin Set' : `৳${Number(p.rate).toFixed(2)}`}</div>
         </div>
       `).join('');
+
+      document.getElementById('pubNoticesList').innerHTML = notices.length
+        ? notices.map((n) => `
+          <div class="p-3 rounded-xl bg-brand-soft/60 border border-orange-100">
+            <p class="font-extrabold text-slate-900">${n.title}</p>
+            <p class="text-slate-600 mt-0.5">${n.content}</p>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো নোটিশ নেই।</p>';
+
+      document.getElementById('pubTasksGrid').innerHTML = activeTasks.length
+        ? activeTasks.map((t) => `
+          <div class="card-surface p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[11px] font-bold">${t.platform_name}</span>
+                <span class="text-sm font-extrabold text-brand">৳${Number(t.reward_amount).toFixed(2)}</span>
+              </div>
+              <h3 class="font-extrabold text-sm text-slate-900 mt-2">${t.title}</h3>
+              <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${t.instructions}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-orange-50 text-xs">
+              <a href="${t.task_link}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand underline">Task Link ↗</a>
+              <button type="button" onclick="openProofModal(${t.id})" class="btn-primary px-3.5 py-1.5 rounded-xl font-bold">Submit Proof</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="card-surface p-6 text-center text-xs text-slate-500 col-span-2">এখনো কোনো কাজ অ্যাড করা হয়নি। Admin Site থেকে কাজ অ্যাড করুন।</div>';
+
+      // Member
+      const profile = getCurrentMember(store);
+      document.getElementById('memberAuthBox').classList.toggle('hidden', Boolean(profile));
+      document.getElementById('memberDashboardBox').classList.toggle('hidden', !profile);
+
+      if (profile) {
+        const mySubs = submissions.filter((s) => s.user_id === profile.id);
+        const myWds = withdrawals.filter((w) => w.user_id === profile.id);
+        const myTxs = (store.transactions || []).filter((t) => t.user_id === profile.id);
+        const myRefs = members.filter((m) => m.referred_by_id === profile.id || m.referred_by_code === profile.referral_code);
+
+        document.getElementById('headerAvatar').textContent = (profile.full_name || 'M').charAt(0).toUpperCase();
+        document.getElementById('headerUserName').textContent = profile.full_name;
+        document.getElementById('headerMemberMeta').textContent = `ID: ${profile.member_code} • @${profile.username} • Code: ${profile.referral_code}`;
+
+        document.getElementById('statNewStatus').textContent = mySubs.filter((s) => s.status === 'pending').length;
+        document.getElementById('statMyBalance').textContent = `৳${Number(profile.available_balance || 0).toFixed(2)}`;
+        document.getElementById('statTotalSpend').textContent = `৳${Number(profile.total_spend || 0).toFixed(2)}`;
+        document.getElementById('statTotalOrders').textContent = Number(profile.total_orders || 0);
+
+        document.getElementById('balAvailable').textContent = `৳${Number(profile.available_balance || 0).toFixed(2)}`;
+        document.getElementById('balPending').textContent = `৳${Number(profile.pending_balance || 0).toFixed(2)}`;
+        document.getElementById('balReserved').textContent = `৳${Number(profile.reserved_balance || 0).toFixed(2)}`;
+
+        document.getElementById('homeMyActivity').innerHTML = mySubs.length
+          ? mySubs.slice(0, 5).map((s) => `<div class="flex justify-between py-1.5 border-b border-orange-50"><span>${s.task_title}</span><span class="font-bold text-brand">${s.status}</span></div>`).join('')
+          : '<p class="text-slate-400">কোনো অ্যাক্টিভিটি নেই।</p>';
+
+        document.getElementById('homeTransactions').innerHTML = myTxs.length
+          ? myTxs.slice(0, 5).map((tx) => `<div class="flex justify-between py-1.5 border-b border-orange-50"><span>${tx.description}</span><span class="font-bold text-brand">৳${Number(tx.amount).toFixed(2)}</span></div>`).join('')
+          : '<p class="text-slate-400">কোনো লেনদেন নেই।</p>';
+
+        const filterNames = ['ALL', ...platforms.map((p) => p.name)];
+        document.getElementById('platformFilterBar').innerHTML = filterNames.map((name) => `
+          <button type="button" onclick="selectedPlatform='${name}'; renderEverything();"
+            class="px-3 py-1 rounded-xl text-xs font-bold ${selectedPlatform === name ? 'bg-brand text-white' : 'bg-white border border-orange-200 text-slate-700'}">${name}</button>
+        `).join('');
+
+        const listForMember = selectedPlatform === 'ALL' ? activeTasks : activeTasks.filter((t) => t.platform_name === selectedPlatform);
+        document.getElementById('allTasksList').innerHTML = listForMember.length
+          ? listForMember.map((t) => {
+            const done = mySubs.find((s) => s.task_id === t.id);
+            return `
+              <div class="card-surface p-4 flex flex-col justify-between gap-2 text-xs">
+                <div>
+                  <div class="flex justify-between"><span class="font-bold text-brand">${t.platform_name}</span><span class="font-extrabold text-brand">৳${Number(t.reward_amount).toFixed(2)}</span></div>
+                  <h4 class="font-extrabold text-sm text-slate-900 mt-1">${t.title}</h4>
+                  <p class="text-slate-600 mt-1">${t.instructions}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-orange-50">
+                  <a href="${t.task_link}" target="_blank" class="text-brand font-bold underline">Task Link ↗</a>
+                  ${done ? `<span class="font-bold text-slate-600">Status: ${done.status}</span>` : `<button type="button" onclick="openProofModal(${t.id})" class="btn-primary px-3 py-1.5 rounded-xl font-bold">Submit Proof</button>`}
+                </div>
+              </div>
+            `;
+          }).join('')
+          : '<p class="text-slate-400 text-xs">কোনো কাজ নেই।</p>';
+
+        const amounts = store.settings?.withdrawal_amounts || [800, 1300, 2100, 4300, 5400];
+        document.getElementById('amountButtons').innerHTML = amounts.map((amt) => `
+          <button type="button" onclick="selectAmount(${amt})" data-amt="${amt}" class="amt-btn py-2.5 rounded-xl border border-slate-200 font-extrabold text-slate-800">৳${amt}</button>
+        `).join('');
+
+        document.getElementById('withdrawalHistoryList').innerHTML = myWds.length
+          ? myWds.map((w) => `<div class="flex justify-between p-3 rounded-xl border border-orange-100"><div><b>৳${Number(w.amount).toFixed(2)}</b> • ${w.payment_method} (${w.account_number})</div><span class="font-bold text-brand">${w.status}</span></div>`).join('')
+          : '<p class="text-slate-400">কোনো উত্তোলনের রেকর্ড নেই।</p>';
+
+        document.getElementById('myReferralCodeBadge').textContent = `Code: ${profile.referral_code}`;
+        document.getElementById('myReferralLink').value = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(profile.referral_code)}`;
+        document.getElementById('referralList').innerHTML = myRefs.length
+          ? myRefs.map((r) => `<div class="flex justify-between p-2.5 rounded-xl bg-brand-soft/60"><span>${r.full_name} (@${r.username}) — Tasks: ${r.total_approved_tasks}/5</span><span class="font-bold text-brand">${r.referral_reward_claimed ? '৳40 Paid' : 'In Progress'}</span></div>`).join('')
+          : '<p class="text-slate-400">এখনো কোনো রেফারেল নেই।</p>';
+
+        document.getElementById('submissionHistoryList').innerHTML = mySubs.length
+          ? mySubs.map((s) => `<div class="flex justify-between p-3 rounded-xl border border-orange-100"><span>${s.task_title} (${s.platform_name})</span><span class="font-bold text-brand">${s.status}</span></div>`).join('')
+          : '<p class="text-slate-400">কোনো কাজের ইতিহাস নেই।</p>';
+      }
+
+      // Admin
+      const totalAvail = members.reduce((sum, m) => sum + Number(m.available_balance || 0), 0);
+      document.getElementById('admStatMembers').textContent = members.length;
+      document.getElementById('admStatTasks').textContent = activeTasks.length;
+      document.getElementById('admStatTotalBalance').textContent = `৳${totalAvail.toFixed(2)}`;
+      document.getElementById('admStatWithdrawals').textContent = withdrawals.length;
+
+      document.getElementById('admTaskList').innerHTML = (store.tasks || []).length
+        ? store.tasks.map((t) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">[${t.platform_name}] ${t.title} — <span class="text-brand">৳${Number(t.reward_amount).toFixed(2)}</span></p>
+              <p class="text-slate-500 truncate max-w-md">${t.task_link}</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="toggleTask(${t.id})" class="px-2.5 py-1.5 rounded-lg bg-brand-soft text-brand font-bold">${t.is_active ? 'Active' : 'Paused'}</button>
+              <button type="button" onclick="removeTask(${t.id})" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Delete</button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো কাজ অ্যাড করা হয়নি।</p>';
+
+      document.getElementById('admMembersTableBody').innerHTML = members.length
+        ? members.map((m) => `
+          <tr>
+            <td class="py-2.5 pr-3 font-extrabold text-slate-900">${m.member_code} <span class="text-brand">(@${m.username})</span></td>
+            <td class="py-2.5 pr-3 text-slate-800">${m.full_name}</td>
+            <td class="py-2.5 pr-3 font-bold text-brand">${m.referral_code}</td>
+            <td class="py-2.5 pr-3 font-extrabold text-slate-900">৳${Number(m.available_balance || 0).toFixed(2)}</td>
+            <td class="py-2.5 pr-3 text-slate-600">৳${Number(m.pending_balance || 0).toFixed(2)} / ৳${Number(m.reserved_balance || 0).toFixed(2)}</td>
+            <td class="py-2.5 pr-3">
+              <div class="flex gap-1.5">
+                <button type="button" onclick="adjustMemberMoney(${m.id}, 10)" class="btn-primary px-2.5 py-1 rounded-lg font-bold">+৳10</button>
+                <button type="button" onclick="adjustMemberMoney(${m.id}, -10)" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 font-bold">-৳10</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="6" class="py-4 text-center text-slate-400">কোনো মেম্বার পাওয়া যায়নি।</td></tr>';
+
+      document.getElementById('admWithdrawalsBox').innerHTML = withdrawals.length
+        ? withdrawals.map((w) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">৳${Number(w.amount).toFixed(2)} • ${w.payment_method} (${w.account_number})</p>
+              <p class="text-slate-500">User: <b>@${w.username}</b> (${w.user_name}) • Status: <b>${w.status}</b></p>
+            </div>
+            ${w.status === 'pending' ? `
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setWithdrawalStatus(${w.id}, 'paid')" class="btn-primary px-3 py-1.5 rounded-lg font-bold">Mark Paid</button>
+                <button type="button" onclick="setWithdrawalStatus(${w.id}, 'rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Reject</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো উত্তোলন ইতিহাস নেই।</p>';
+
+      document.getElementById('admProofsBox').innerHTML = submissions.length
+        ? submissions.map((s) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">${s.task_title} — <span class="text-brand">৳${Number(s.reward_amount).toFixed(2)}</span></p>
+              <p class="text-slate-500">User: <b>@${s.username}</b> (${s.user_name}) • Status: <b>${s.status}</b></p>
+              ${s.screenshot_data ? `<a href="${s.screenshot_data}" target="_blank" class="text-brand font-bold underline">Screenshot দেখুন ↗</a>` : ''}
+            </div>
+            ${s.status === 'pending' ? `
+              <div class="flex gap-1.5">
+                <button type="button" onclick="decideProof(${s.id}, 'approved')" class="btn-primary px-3 py-1.5 rounded-lg font-bold">Approve</button>
+                <button type="button" onclick="decideProof(${s.id}, 'rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Reject</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো প্রমাণ জমা পড়েনি।</p>';
     }
 
-    // Boot: Auto-detect ?ref=CODE from URL and open Registration tab with code pre-filled
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const refCode = params.get('ref');
       if (refCode) {
-        const refInput = document.getElementById('regReferral');
-        const badge = document.getElementById('autoRefBadge');
-        refInput.value = refCode.trim().toUpperCase();
-        badge?.classList.remove('hidden');
-        switchAuthTab('register');
+        document.getElementById('regReferral').value = refCode.trim().toUpperCase();
+        document.getElementById('autoRefBadge')?.classList.remove('hidden');
+        switchWorkspace('member', 'register');
+      } else {
+        renderEverything();
       }
-      openDashboard();
     })();
   </script>
 </body>
-          </html>
+</html>
