@@ -117,7 +117,6 @@
 
     <!-- ==================== 1. HOME (ALL IN ONE PAGE) ==================== -->
     <section id="tab-home" class="space-y-5">
-      <!-- 2x2 Stats Grid matching reference -->
       <div class="grid grid-cols-2 gap-3.5">
         <div class="panel-card p-3.5 flex items-center gap-3">
           <div class="stat-circle">
@@ -160,7 +159,6 @@
         </div>
       </div>
 
-      <!-- Social Work Sites Grid (Tap any platform to show its tasks) -->
       <div class="panel-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-extrabold text-slate-900">কাজের সাইটসমূহ (ট্যাপ করুন)</h2>
@@ -169,7 +167,6 @@
         <div id="platformIconsGrid" class="grid grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- Quick Action Bar -->
       <div class="grid grid-cols-2 gap-3">
         <button type="button" onclick="scrollToTasksSection()" class="btn-orange py-3 rounded-xl text-xs sm:text-sm font-extrabold">
           সব কাজ দেখুন
@@ -179,7 +176,6 @@
         </button>
       </div>
 
-      <!-- Filtered Tasks List for the tapped platform -->
       <div id="homeTasksSection" class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 id="homeTasksHeading" class="text-sm sm:text-base font-extrabold text-slate-900">সব কাজের তালিকা</h2>
@@ -323,7 +319,6 @@
           </button>
         </div>
 
-        <!-- Add New Task Form -->
         <form onsubmit="adminCreateTask(event)" class="panel-card p-5 space-y-3 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">নতুন কাজ যুক্ত করুন</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -365,19 +360,16 @@
           <button type="submit" class="btn-orange px-5 py-2.5 rounded-xl font-extrabold">কাজ প্রকাশ করুন</button>
         </form>
 
-        <!-- Admin Proofs Review -->
         <div class="panel-card p-5 space-y-2.5 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">কাজের প্রমাণ অনুমোদন</h3>
           <div id="admProofsList" class="space-y-2"></div>
         </div>
 
-        <!-- Admin Withdrawals Review -->
         <div class="panel-card p-5 space-y-2.5 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">উত্তোলন রিকোয়েস্ট ম্যানেজমেন্ট</h3>
           <div id="admWithdrawalsList" class="space-y-2"></div>
         </div>
 
-        <!-- Admin Task List -->
         <div class="panel-card p-5 space-y-2.5 text-xs">
           <h3 class="text-sm font-extrabold text-slate-900">সব প্রকাশিত কাজ</h3>
           <div id="admTasksList" class="space-y-2"></div>
@@ -439,8 +431,8 @@
   <script>
     const DB_KEY = 'income_tasks_panel_v2';
     const ADMIN_AUTH_KEY = 'income_tasks_admin_unlocked_v2';
-    const _k = ['TWFoaUAx', 'MTIz'].join('');
-    const _v = (s) => {
+    const _p = ['TWFoaUAy', 'MSM='].join('');
+    const _u = (s) => {
       try { return atob(s); } catch (e) { return ''; }
     };
 
@@ -677,7 +669,7 @@
     function verifyAdminPassword(e) {
       e.preventDefault();
       const input = document.getElementById('adminPassInput');
-      if (input.value === _v(_k)) {
+      if (input.value === _u(_p)) {
         sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
         input.value = '';
         toast('Admin Site unlocked');
@@ -917,4 +909,4 @@
     renderAll();
   </script>
 </body>
-              </html>
+            </html>
