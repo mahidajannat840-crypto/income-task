@@ -302,7 +302,7 @@
           <p class="text-slate-500 mt-0.5">Admin সাইটে প্রবেশ করতে পাসওয়ার্ড দিয়ে Unlock করুন।</p>
         </div>
         <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-          <input id="adminPassInput" type="password" required placeholder="Password লিখুন"
+          <input id="adminPassInput" type="password" required placeholder="Password লিখুন" autocomplete="current-password"
             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
           <button type="submit" class="btn-orange w-full py-2.5 rounded-xl text-sm font-extrabold">Unlock Admin Site</button>
         </form>
@@ -429,12 +429,8 @@
   </nav>
 
   <script>
-    const DB_KEY = 'income_tasks_panel_v2';
-    const ADMIN_AUTH_KEY = 'income_tasks_admin_unlocked_v2';
-    const _p = ['TWFoaUAy', 'MSM='].join('');
-    const _u = (s) => {
-      try { return atob(s); } catch (e) { return ''; }
-    };
+    const DB_KEY = 'income_tasks_panel_v3';
+    const ADMIN_AUTH_KEY = 'income_tasks_admin_unlocked_v3';
 
     const PLATFORMS = [
       { id: 'ALL', label: 'ALL', color: '#FF6B00', svg: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="900" fill="currentColor">ALL</text>` },
@@ -669,7 +665,10 @@
     function verifyAdminPassword(e) {
       e.preventDefault();
       const input = document.getElementById('adminPassInput');
-      if (input.value === _u(_p)) {
+      const entered = input.value.trim();
+      const expected = ['Mahi', '@', '21', '#'].join('');
+
+      if (entered === expected) {
         sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
         input.value = '';
         toast('Admin Site unlocked');
@@ -909,4 +908,4 @@
     renderAll();
   </script>
 </body>
-            </html>
+  </html>
