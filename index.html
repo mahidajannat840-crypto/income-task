@@ -88,7 +88,7 @@
     </div>
   </header>
 
-  <!-- Slide Menu Drawer -->
+  <!-- Slide Menu Drawer (With Logos/Icons) -->
   <div id="sideDrawer" class="fixed inset-0 z-40 hidden">
     <div class="fixed inset-0 bg-slate-900/30" onclick="toggleSideDrawer()"></div>
     <aside class="relative w-72 max-w-[82vw] h-full bg-white p-5 flex flex-col justify-between shadow-xl border-r border-orange-100">
@@ -98,11 +98,36 @@
           <button type="button" onclick="toggleSideDrawer()" class="text-slate-500 text-sm font-bold">✕</button>
         </div>
         <nav class="mt-4 space-y-1.5 text-sm font-semibold">
-          <button onclick="navigateTab('home'); toggleSideDrawer();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">Home Dashboard</button>
-          <button onclick="navigateTab('tasks'); toggleSideDrawer();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">Available Tasks</button>
-          <button onclick="navigateTab('balance'); toggleSideDrawer();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">Balance & Withdrawal</button>
-          <button onclick="navigateTab('history'); toggleSideDrawer();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">History & Referral</button>
-          <button onclick="navigateTab('profile'); toggleSideDrawer();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">Profile</button>
+          <button onclick="navigateTab('home'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
+            <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button onclick="navigateTab('tasks'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
+            <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span>Tasks</span>
+          </button>
+          <button onclick="navigateTab('balance'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
+            <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V9a2 2 0 012-2zm13 6h4"/>
+            </svg>
+            <span>Balance</span>
+          </button>
+          <button onclick="navigateTab('history'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
+            <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>History</span>
+          </button>
+          <button onclick="navigateTab('profile'); toggleSideDrawer();" class="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-xl hover:bg-brand-soft text-slate-700">
+            <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span>Profile</span>
+          </button>
         </nav>
       </div>
       <div class="space-y-2 pt-4 border-t border-orange-100">
@@ -283,7 +308,7 @@
       <div class="card-surface p-5">
         <h3 class="text-base font-extrabold text-slate-900 mb-1">Referral System</h3>
         <p class="text-xs text-slate-600 mb-3">
-          আপনার রেফারেল লিংক দিয়ে যুক্ত মেম্বার <span class="font-bold text-brand">4</span>টি কাজ সফলভাবে Approve করালে আপনি একবার <span class="font-bold text-brand">৳130</span> রেফারেল বোনাস পাবেন।
+          আপনার রেফারেল লিংক দিয়ে যে মেম্বার অ্যাকাউন্ট করবে এবং <span class="font-bold text-brand">5</span>টি কাজ সম্পন্ন করবে, রেফারেল লিংক দেওয়া মেম্বার একবার <span class="font-bold text-brand">৳40</span> (৪০ টাকা) পুরস্কার পাবে।
         </p>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="myReferralLink" type="text" readonly
@@ -317,14 +342,43 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (With Logos/Icons) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-orange-100 md:hidden">
-    <div class="grid grid-cols-5 h-16 text-[11px] font-bold">
-      <button type="button" onclick="navigateTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center text-brand">Home</button>
-      <button type="button" onclick="navigateTab('tasks')" data-nav="tasks" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-500">Tasks</button>
-      <button type="button" onclick="navigateTab('balance')" data-nav="balance" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-500">Balance</button>
-      <button type="button" onclick="navigateTab('history')" data-nav="history" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-500">History</button>
-      <button type="button" onclick="navigateTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center text-slate-500">Profile</button>
+    <div class="grid grid-cols-5 h-16 text-[10px] font-bold">
+      <button type="button" onclick="navigateTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-brand">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" onclick="navigateTab('tasks')" data-nav="tasks" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span>Tasks</span>
+      </button>
+
+      <button type="button" onclick="navigateTab('balance')" data-nav="balance" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V9a2 2 0 012-2zm13 6h4"/>
+        </svg>
+        <span>Balance</span>
+      </button>
+
+      <button type="button" onclick="navigateTab('history')" data-nav="history" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>History</span>
+      </button>
+
+      <button type="button" onclick="navigateTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span>Profile</span>
+      </button>
     </div>
   </nav>
 
@@ -359,8 +413,8 @@
   </div>
 
   <script>
-    // Optional: Set your live backend API URL here later when hosted (leave empty for direct preview mode)
-    const API_BASE_URL = '';
+    const REFERRAL_REQUIRED_TASKS = 5;
+    const REFERRAL_REWARD_AMOUNT = 40;
 
     const PLATFORM_ICONS = {
       TikTok: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
@@ -404,6 +458,8 @@
         notices: [],
         settings: {
           withdrawal_amounts: [800, 1300, 2100, 4300, 5400],
+          referral_required_tasks: REFERRAL_REQUIRED_TASKS,
+          referral_reward_amount: REFERRAL_REWARD_AMOUNT,
           support_telegram: '@dihan_24_7'
         }
       }
@@ -433,7 +489,7 @@
       });
       document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
         const active = btn.dataset.nav === tabName;
-        btn.className = `bottom-nav-btn flex flex-col items-center justify-center ${active ? 'text-brand' : 'text-slate-500'}`;
+        btn.className = `bottom-nav-btn flex flex-col items-center justify-center gap-1 ${active ? 'text-brand' : 'text-slate-500'}`;
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -454,7 +510,6 @@
       document.getElementById('balPending').textContent = `৳${Number(profile.pending_balance).toFixed(2)}`;
       document.getElementById('balReserved').textContent = `৳${Number(profile.reserved_balance).toFixed(2)}`;
 
-      // Strictly 5 Social Platforms
       const allowedOrder = ['TikTok', 'Facebook', 'Instagram', 'YouTube', 'Telegram'];
       const sortedPlatforms = allowedOrder
         .map((name) => platforms.find((p) => p.name === name))
@@ -681,7 +736,7 @@
         ? referrals.map((r) => `
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-soft/60">
             <span class="font-bold text-slate-800">${r.full_name} (@${r.username})</span>
-            <span class="font-semibold text-slate-600">Approved Tasks: ${r.total_approved_tasks}</span>
+            <span class="font-semibold text-slate-600">Approved Tasks: ${r.total_approved_tasks}/${REFERRAL_REQUIRED_TASKS}</span>
           </div>
         `).join('')
         : '<p class="text-slate-400">এখনো কোনো রেফারেল যুক্ত হয়নি।</p>';
@@ -731,4 +786,4 @@
     renderAll();
   </script>
 </body>
-  </html>
+</html>
