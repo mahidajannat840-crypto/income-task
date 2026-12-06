@@ -1,58 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f47721">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff7900">
 <title>INCOME TASKS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff7900'/%3E%3Cpath d='M25 65V35h9v30zm17 0V35h8l13 17V35h9v30h-8L51 48v17z' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{--orange:#f47721;--orange2:#ff963f;--bg:#fff8f2;--ink:#24262b;--muted:#727784;--line:#f0e1d6;--green:#15945b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
-button,a{font:inherit}a{text-decoration:none;color:inherit}.container{width:min(1080px,calc(100% - 28px));margin:auto}
-header{background:linear-gradient(120deg,var(--orange),var(--orange2));color:white;padding:15px 0 28px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px}.logo{width:43px;height:43px;border-radius:13px;background:white;color:var(--orange);display:grid;place-items:center;font-weight:950}
-.menu{background:#ffffff24;color:white;border:1px solid #ffffff70;border-radius:10px;padding:8px 13px}
-.hero{padding:29px 0 5px}.hero small{opacity:.9;font-weight:650}.hero h1{font-size:clamp(28px,6vw,43px);line-height:1.2;margin:9px 0}.hero p{line-height:1.8;margin:0;max-width:680px;color:#fff7f0}
-main{padding:22px 0 45px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 7px 22px #69320c0a}
-.balance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.metric span{font-size:13px;color:var(--muted)}.metric b{display:block;font-size:21px;margin-top:5px}
-h2{font-size:20px;margin:0 0 14px}.section{margin-top:24px}.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.platform{border:1px solid var(--line);background:white;border-radius:14px;padding:13px 6px;text-align:center;cursor:pointer}.platform .symbol{font-size:22px;display:block;margin-bottom:5px}.platform b{font-size:12px}.platform.selected{border:2px solid var(--green);background:#effaf4;color:#087744}
-.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.task{border:1px solid var(--line);border-radius:15px;background:#fff;padding:16px}.task h3{font-size:16px;margin:0 0 7px}.task p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 13px}.task button,.primary{border:0;background:var(--orange);color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.task button.done{background:var(--green)}
-.info{font-size:13px;line-height:1.7;color:var(--muted)}.support{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.support a{background:var(--orange);color:white;border-radius:10px;padding:10px 14px;font-weight:700}
-footer{background:#25272c;color:white;padding:22px 0;font-size:13px}footer p{color:#c7cbd2;margin:6px 0 0}
-@media(max-width:600px){.platforms{grid-template-columns:repeat(3,1fr)}.balance{grid-template-columns:1fr 1fr}.hero{padding-top:23px}}
+:root{--orange:#ff7900;--orange2:#ff9638;--cream:#fff8f1;--ink:#202124;--muted:#737373;--line:#e9e1da;--green:#20c86a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}
+header{background:#ffecdc;padding:15px 4%;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 9px #0000000a}
+.menu{border:0;background:white;border-radius:16px;width:54px;height:54px;font-size:28px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.logo{width:52px;height:52px;flex:none}.brand strong{font-size:clamp(17px,4vw,24px);letter-spacing:.3px}.head-actions{display:flex;gap:8px}.round{border:0;background:white;border-radius:50%;width:43px;height:43px;font-size:20px;cursor:pointer}
+main{max-width:900px;margin:auto;padding:22px 4% 90px}
+.notice{background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:22px;border-radius:20px;margin:4px 0 20px}.notice h1{font-size:23px;margin:0 0 7px}.notice p{margin:0;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:white;border:2px solid var(--line);border-radius:12px;min-height:125px;padding:17px;display:flex;align-items:center;gap:14px}
+.stat-icon{width:74px;height:74px;border-radius:50%;background:var(--orange);color:white;display:grid;place-items:center;font-size:31px;flex:none}
+.stat small{display:block;color:#555;font-size:17px}.stat b{font-size:24px;display:block;overflow-wrap:anywhere}
+h2{font-size:23px;margin:26px 0 14px}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.social{background:white;border:2px solid var(--line);border-radius:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-weight:650}
+.social .symbol{font-size:27px;font-weight:800}.social.active{background:#e9fff1;border-color:var(--green);color:#087b39}
+.panel{background:white;border:2px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.task{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.task p{margin:4px 0;color:var(--muted);font-size:14px}.tag{background:#fff0df;color:#9a4b00;border-radius:20px;padding:4px 10px;font-size:12px}
+button.primary{background:var(--orange);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff1e5;color:#9b4b00;border:1px solid #ffd3ae;border-radius:10px;padding:10px 14px;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9d9d9;border-radius:9px;font:inherit;margin:6px 0 12px;background:white}
+label{font-weight:650;font-size:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
+#drawer{position:fixed;inset:0;background:#0007;z-index:10;display:none}#drawer .sheet{background:white;width:min(300px,85vw);height:100%;padding:22px}#drawer button{display:block;width:100%;margin:12px 0;text-align:left}
+@media(max-width:520px){main{padding-top:16px}.stat{padding:12px;gap:9px;min-height:112px}.stat-icon{width:56px;height:56px;font-size:24px}.stat b{font-size:20px}.stat small{font-size:14px}.socials{grid-template-columns:repeat(3,1fr)}.notice h1{font-size:21px}.head-actions .round:last-child{display:none}}
 </style>
 </head>
 <body>
-<header><div class="container">
-<nav><div class="brand"><div class="logo">IT</div><span>INCOME TASKS</span></div><button class="menu" onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})" aria-label="মেনু">☰</button></nav>
-<div class="hero"><small>WELCOME TO INCOME TASKS</small><h1>আপনার কার্যক্রম এক জায়গায়</h1><p>সোশ্যাল মিডিয়া ও ডিজিটাল দক্ষতা সম্পর্কিত কার্যক্রমের নির্দেশনা দেখুন এবং নিজের অগ্রগতি গুছিয়ে রাখুন।</p></div>
-</div></header>
-<main class="container">
-<section class="balance">
-<div class="metric"><span>আমার কার্যক্রম</span><b id="completedCount">০টি সম্পন্ন</b></div>
-<div class="metric"><span>নির্বাচিত বিভাগ</span><b id="selectedCount">০টি</b></div>
+<header>
+<button class="menu" id="menuBtn" aria-label="মেনু">☰</button>
+<div class="brand">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="INCOME TASKS লোগো"><rect width="100" height="100" rx="25" fill="#ff7900"/><path d="M24 67V34h9v33zm17 0V34h8l15 18V34h9v33h-8L50 49v18z" fill="#fff"/><path d="M70 22l8-8 5 5-8 8" fill="#fff"/></svg>
+<strong>INCOME TASKS</strong>
+</div>
+<div class="head-actions"><button class="round" id="themeBtn" title="থিম">☼</button><button class="round" title="প্রোফাইল" onclick="showPage('profile')">👤</button></div>
+</header>
+<div id="drawer"><div class="sheet"><button class="secondary" id="closeDrawer">✕ বন্ধ করুন</button><button class="secondary" onclick="showPage('home');hideDrawer()">⌂ ড্যাশবোর্ড</button><button class="secondary" onclick="showPage('income');hideDrawer()">▣ আমার আয়</button><button class="secondary" onclick="showPage('withdraw');hideDrawer()">⇧ উত্তোলন</button><button class="secondary" onclick="showPage('history');hideDrawer()">◷ হিসাবের ইতিহাস</button><button class="secondary" onclick="showPage('profile');hideDrawer()">👤 প্রোফাইল</button></div></div>
+<main>
+<section id="home">
+<div class="notice"><h1>INCOME TASKS-এ স্বাগতম</h1><p>সোশ্যাল মিডিয়া ও ডিজিটাল দক্ষতা সম্পর্কিত কার্যক্রম দেখুন এবং নিজের অগ্রগতি সংরক্ষণ করুন।</p></div>
+<div class="stats">
+<div class="stat"><div class="stat-icon">★</div><div><small>New Status</small><b id="newStatus">নতুন</b></div></div>
+<div class="stat"><div class="stat-icon">৳</div><div><small>My Balance (ডেমো)</small><b id="balance">৳ 0</b></div></div>
+<div class="stat"><div class="stat-icon">↗</div><div><small>Total Spend</small><b id="spend">৳ 0</b></div></div>
+<div class="stat"><div class="stat-icon">▣</div><div><small>Total Tasks</small><b id="orders">0</b></div></div>
+</div>
+<h2>সোশ্যাল মিডিয়া বিভাগ</h2>
+<div class="socials">
+<button class="social" data-social="Instagram"><span class="symbol">◎</span>Instagram</button>
+<button class="social" data-social="YouTube"><span class="symbol">▶</span>YouTube</button>
+<button class="social" data-social="Facebook"><span class="symbol">f</span>Facebook</button>
+<button class="social" data-social="TikTok"><span class="symbol">♪</span>TikTok</button>
+<button class="social" data-social="Telegram"><span class="symbol">➤</span>Telegram</button>
+</div>
+<h2>কার্যক্রমের তালিকা</h2>
+<div class="panel">
+<div class="task"><div><b>ডিজিটাল নিরাপত্তা সম্পর্কে জানুন</b><p>অনলাইন নিরাপত্তার প্রাথমিক বিষয়গুলো পড়ুন।</p></div><button class="primary" onclick="completeTask(this)">শুরু করুন</button></div>
+<div class="task"><div><b>সোশ্যাল মিডিয়া দক্ষতা</b><p>নির্বাচিত প্ল্যাটফর্মের ব্যবহারবিধি শিখুন।</p></div><button class="primary" onclick="completeTask(this)">শুরু করুন</button></div>
+<div class="task"><div><b>কনটেন্ট যাচাই অনুশীলন</b><p>তথ্য যাচাইয়ের নিয়ম অনুশীলন করুন।</p></div><button class="primary" onclick="completeTask(this)">শুরু করুন</button></div>
+</div>
+<div class="foot">এটি একটি ডেমো/শিক্ষামূলক প্রোটোটাইপ। এখানে প্রদর্শিত ব্যালেন্স বাস্তব অর্থ নয় এবং কোনো বাস্তব পেমেন্ট বা উত্তোলন সম্পন্ন হয় না।</div>
 </section>
-<section><h2>সোশ্যাল মিডিয়া বিভাগ</h2><div class="platforms">
-<button class="platform" data-platform="Instagram"><span class="symbol">◎</span><b>Instagram</b></button>
-<button class="platform" data-platform="YouTube"><span class="symbol">▶</span><b>YouTube</b></button>
-<button class="platform" data-platform="Facebook"><span class="symbol">f</span><b>Facebook</b></button>
-<button class="platform" data-platform="TikTok"><span class="symbol">♪</span><b>TikTok</b></button>
-<button class="platform" data-platform="Telegram"><span class="symbol">➤</span><b>Telegram</b></button>
-</div></section>
-<section class="section" id="tasks"><h2>কার্যক্রমের তালিকা</h2><div class="tasks">
-<article class="task"><h3>অনলাইন নিরাপত্তা</h3><p>শক্তিশালী পাসওয়ার্ড, দুই-ধাপ যাচাই এবং ব্যক্তিগত তথ্য সুরক্ষার নিয়ম জানুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
-<article class="task"><h3>সোশ্যাল মিডিয়া পরিচিতি</h3><p>সামাজিক যোগাযোগমাধ্যমে নিরাপদ ও দায়িত্বশীল আচরণের নিয়ম পড়ুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
-<article class="task"><h3>ডিজিটাল দক্ষতা</h3><p>মোবাইলে ফাইল, ছবি ও ওয়েবসাইট ব্যবহারের মৌলিক অনুশীলন করুন।</p><button onclick="markDone(this)">সম্পন্ন হিসেবে চিহ্নিত করুন</button></article>
-</div></section>
-<section class="section panel"><h2>কাজের নিয়ম</h2><p class="info">প্রতিটি কার্যক্রমের বিবরণ আগে পড়ুন। কোনো অচেনা ব্যক্তি টাকা, OTP, পাসওয়ার্ড বা ব্যক্তিগত অ্যাকাউন্টের প্রবেশাধিকার চাইলে তা দেবেন না। এই ওয়েবসাইটে কোনো আর্থিক লেনদেন বা টাকা উত্তোলনের ফিচার নেই।</p></section>
-<section class="section panel support"><div><h2 style="margin-bottom:5px">সাপোর্ট</h2><div class="info">সহায়তার জন্য Telegram-এ যোগাযোগ করুন।</div></div><a href="https://t.me/dihan_24_7" target="_blank" rel="noopener">Telegram Support ↗</a></section>
+<section id="income" class="hidden"><h2>আমার আয়</h2><div class="panel"><p>ডেমো ব্যালেন্স</p><h1 id="incomeBalance">৳ 0</h1><p>সম্পন্ন কার্যক্রম: <b id="doneCount">0</b></p><p>পেন্ডিং: <b id="pendingCount">0</b></p><p>রিজেক্টেড: <b id="rejectCount">0</b></p><span class="tag">শুধু পরীক্ষামূলক হিসাব</span></div></section>
+<section id="withdraw" class="hidden"><h2>উত্তোলন করুন</h2><div class="panel"><p>এটি কেবল ফর্মের ডেমো। কোনো টাকা পাঠানো বা উত্তোলন করা হবে না।</p><label>ডেমো পরিমাণ</label><input id="amount" type="number" min="1" placeholder="পরিমাণ লিখুন"><label>নোট (ঐচ্ছিক)</label><textarea id="withdrawNote" rows="3" placeholder="আপনার নোট"></textarea><button class="primary" onclick="demoWithdraw()">ডেমো আবেদন তৈরি করুন</button><p id="withdrawMsg" aria-live="polite"></p></div></section>
+<section id="history" class="hidden"><h2>হিসাবের ইতিহাস</h2><div class="panel" id="historyList">এখনো কোনো ডেমো কার্যক্রম নেই।</div></section>
+<section id="profile" class="hidden"><h2>প্রোফাইল</h2><div class="panel"><label>নাম</label><input id="profileName" placeholder="আপনার নাম"><label>ইউজার আইডি</label><input placeholder="ডেমো ইউজার" disabled><button class="primary" onclick="alert('ডেমো প্রোফাইল সংরক্ষিত হয়েছে।')">সংরক্ষণ</button></div></section>
 </main>
-<footer><div class="container"><b>INCOME TASKS</b><p>ডিজিটাল কার্যক্রম ও দক্ষতা উন্নয়ন</p></div></footer>
 <script>
-const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-function refresh(){document.getElementById("completedCount").textContent=bn(document.querySelectorAll(".task button.done").length)+"টি সম্পন্ন";document.getElementById("selectedCount").textContent=bn(document.querySelectorAll(".platform.selected").length)+"টি"}
-function markDone(btn){btn.classList.toggle("done");btn.textContent=btn.classList.contains("done")?"সম্পন্ন হয়েছে":"সম্পন্ন হিসেবে চিহ্নিত করুন";refresh()}
-document.querySelectorAll(".platform").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("selected");refresh()}));refresh();
+let completed=0, pending=0, totalTasks=3, demoBalance=0, demoSpend=0;
+const $=id=>document.getElementById(id);
+function showPage(name){['home','income','withdraw','history','profile'].forEach(x=>$(x).classList.toggle('hidden',x!==name));if(name==='income')$('incomeBalance').textContent='৳ '+demoBalance;}
+function completeTask(btn){completed++;btn.textContent='সম্পন্ন';btn.disabled=true;btn.style.opacity='.6';$('orders').textContent=completed+'/'+totalTasks;$('doneCount').textContent=completed;$('newStatus').textContent='আপডেট';addHistory('কার্যক্রম সম্পন্ন (ডেমো)');}
+function addHistory(s){let box=$('historyList');if(box.textContent.includes('এখনো'))box.textContent='';let p=document.createElement('p');p.textContent='• '+s;box.prepend(p);}
+function demoWithdraw(){let n=Number($('amount').value);if(!Number.isFinite(n)||n<=0){$('withdrawMsg').textContent='একটি সঠিক ডেমো পরিমাণ লিখুন।';return;} $('withdrawMsg').textContent='ডেমো আবেদন তৈরি হয়েছে; কোনো টাকা পাঠানো হয়নি।';$('newStatus').textContent='পেন্ডিং (ডেমো)';$('pendingCount').textContent=++pending;addHistory('উত্তোলন আবেদন (শুধু ডেমো): ৳ '+n);$('amount').value='';}
+function hideDrawer(){$('drawer').style.display='none'}
+$('menuBtn').onclick=()=>$('drawer').style.display='block';$('closeDrawer').onclick=hideDrawer;
+document.querySelectorAll('.social').forEach(b=>b.onclick=()=>{b.classList.toggle('active');});
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');if(document.body.classList.contains('dark')){document.body.style.background='#171717';document.body.style.color='#f5f5f5';document.querySelectorAll('.stat,.panel,.social,#drawer .sheet').forEach(x=>{x.style.background='#262626';x.style.color='#fff';});}else location.reload();};
 </script>
 </body>
 </html>
