@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INCOME TASKS — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#FF6B00',
+              hover: '#E55A00',
+              soft: '#FFF1E6',
+              cream: '#FFFBF7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF7;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid #FFE4CC;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(255, 107, 0, 0.06);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF8A2B 100%);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg"></div>
+
+  <!-- Admin Login Gate -->
+  <section id="adminLoginGate" class="min-h-screen flex items-center justify-center px-4">
+    <div class="card-surface w-full max-w-sm p-6 space-y-4">
+      <div class="text-center">
+        <div class="text-2xl font-extrabold text-slate-900">INCOME <span class="text-brand">TASKS</span></div>
+        <p class="text-xs text-slate-500 mt-1">Admin Control Panel</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin Access Key</label>
+          <input id="adminKeyInput" type="password" required placeholder="ADMIN24"
+            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">Default Key: ADMIN24</p>
+        </div>
+        <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold">
+          Enter Admin Panel
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin App -->
+  <div id="adminApp" class="hidden">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-100">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="font-extrabold text-base sm:text-lg text-slate-900">
+            INCOME <span class="text-brand">TASKS</span> <span class="text-xs px-2 py-0.5 rounded-full bg-brand-soft text-brand ml-1">ADMIN</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="px-3 py-1.5 rounded-xl border border-orange-200 text-xs font-bold text-brand">Member Site</a>
+          <button type="button" onclick="adminLogout()" class="px-3 py-1.5 rounded-xl border border-red-200 text-xs font-bold text-red-600">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+      <!-- Top Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Total Members</p>
+          <p id="admTotalMembers" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Pending Proofs</p>
+          <p id="admPendingSubs" class="text-2xl font-extrabold text-brand mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Pending Withdrawals</p>
+          <p id="admPendingWithdrawals" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-xs text-slate-500">Active Referral Codes</p>
+          <p id="admActiveRefCodes" class="text-2xl font-extrabold text-brand mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminTab('referrals')" data-atab="referrals" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-brand text-white">Referral Codes & ৳40</button>
+        <button type="button" onclick="switchAdminTab('submissions')" data-atab="submissions" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">Proof Approvals</button>
+        <button type="button" onclick="switchAdminTab('tasks')" data-atab="tasks" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">Manage Tasks</button>
+        <button type="button" onclick="switchAdminTab('withdrawals')" data-atab="withdrawals" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">Withdrawals</button>
+        <button type="button" onclick="switchAdminTab('members')" data-atab="members" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">Members</button>
+        <button type="button" onclick="switchAdminTab('settings')" data-atab="settings" class="atab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-orange-200 text-slate-700">Notice & Rates</button>
+      </div>
+
+      <!-- ==================== TAB 1: ALL REFERRAL CODES & REWARDS ==================== -->
+      <section id="atab-referrals" class="space-y-4">
+        <div class="card-surface p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">All Member Referral Codes & Tracking</h2>
+              <p class="text-xs text-slate-500">প্রতিটি মেম্বারের আলাদা রেফারেল কোড, রেফারেল লিংক, রেফার করা ইউজারের ৫টি কাজ পূরণ এবং ৳40 বোনাস স্ট্যাটাস নিচে দেখা যাচ্ছে।</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-extrabold">Rule: 5 Tasks = ৳40</span>
+          </div>
+
+          <div class="mb-4 p-3 rounded-xl bg-brand-soft/70 border border-orange-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-slate-800">Special Code:</span>
+              <span class="font-extrabold text-brand ml-1">MAHI_24</span>
+            </div>
+            <div id="mahi24Stats" class="font-bold text-slate-700">Used by: 0 members</div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-orange-100 text-slate-500">
+                  <th class="py-2.5 pr-3">Member</th>
+                  <th class="py-2.5 pr-3">Unique Referral Code</th>
+                  <th class="py-2.5 pr-3">Referred By</th>
+                  <th class="py-2.5 pr-3">Approved Tasks</th>
+                  <th class="py-2.5 pr-3">৳40 Bonus</th>
+                </tr>
+              </thead>
+              <tbody id="referralCodesTableBody" class="divide-y divide-orange-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PROOF SUBMISSIONS ==================== -->
+      <section id="atab-submissions" class="hidden space-y-4">
+        <div class="card-surface p-5">
+          <h2 class="text-base font-extrabold text-slate-900 mb-3">Task Proof Submissions</h2>
+          <div id="adminSubmissionsList" class="space-y-3 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MANAGE TASKS ==================== -->
+      <section id="atab-tasks" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <form onsubmit="createTask(event)" class="card-surface p-5 space-y-3 text-xs">
+          <h3 class="text-sm font-extrabold text-slate-900">Add New Task</h3>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Platform</label>
+            <select id="taskPlatform" class="w-full rounded-xl border border-slate-200 px-3 py-2">
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>YouTube</option>
+              <option>Telegram</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Task Title</label>
+            <input id="taskTitle" type="text" required class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Reward Amount (৳)</label>
+            <input id="taskReward" type="number" step="0.5" min="1" required class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Task Link</label>
+            <input id="taskLink" type="url" required placeholder="https://..." class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Instructions</label>
+            <textarea id="taskInstructions" rows="3" required class="w-full rounded-xl border border-slate-200 px-3 py-2"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full py-2.5 rounded-xl font-bold">Publish Task</button>
+        </form>
+
+        <div class="card-surface p-5 lg:col-span-2 space-y-3 text-xs">
+          <h3 class="text-sm font-extrabold text-slate-900">All Tasks</h3>
+          <div id="adminTasksList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: WITHDRAWALS ==================== -->
+      <section id="atab-withdrawals" class="hidden space-y-4">
+        <div class="card-surface p-5">
+          <h2 class="text-base font-extrabold text-slate-900 mb-3">Withdrawal Requests</h2>
+          <div id="adminWithdrawalsList" class="space-y-2.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: MEMBERS ==================== -->
+      <section id="atab-members" class="hidden space-y-4">
+        <div class="card-surface p-5">
+          <h2 class="text-base font-extrabold text-slate-900 mb-3">Registered Members</h2>
+          <div id="adminMembersList" class="space-y-2.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: NOTICE & PLATFORM RATES ==================== -->
+      <section id="atab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <form onsubmit="addNotice(event)" class="card-surface p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Post Notice</h3>
+          <input id="noticeTitle" type="text" required placeholder="Notice Title" class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          <textarea id="noticeContent" rows="3" required placeholder="Notice Message..." class="w-full rounded-xl border border-slate-200 px-3 py-2"></textarea>
+          <button type="submit" class="btn-primary px-4 py-2 rounded-xl font-bold">Post Notice</button>
+        </form>
+
+        <div class="card-surface p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Platform Base Rates</h3>
+          <div id="adminRatesList" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'income_tasks_shared_store_v1';
+    const ADMIN_AUTH_KEY = 'income_tasks_admin_logged_in';
+    const ADMIN_SECRET_KEY = 'ADMIN24';
+    const SPECIAL_REFERRAL_CODES = ['MAHI_24'];
+
+    function getStore() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return {
+        members: [],
+        platforms: [
+          { id: 1, name: 'TikTok', rate: 9.00, is_active: true },
+          { id: 2, name: 'Facebook', rate: 6.50, is_active: true },
+          { id: 3, name: 'Instagram', rate: 12.00, is_active: true },
+          { id: 4, name: 'YouTube', rate: 0.00, is_active: true },
+          { id: 5, name: 'Telegram', rate: 8.00, is_active: true }
+        ],
+        tasks: [],
+        submissions: [],
+        withdrawals: [],
+        transactions: [],
+        notices: [],
+        settings: {
+          referral_required_tasks: 5,
+          referral_reward_amount: 40,
+          withdrawal_amounts: [800, 1300, 2100, 4300, 5400]
+        }
+      };
+    }
+
+    function saveStore(store) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-4 right-4 z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg ${isError ? 'bg-red-600' : 'bg-brand'}`;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const key = document.getElementById('adminKeyInput').value.trim();
+      if (key !== ADMIN_SECRET_KEY) {
+        return showToast('Admin Access Key সঠিক নয়', true);
+      }
+      sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+      checkAdminSession();
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      checkAdminSession();
+    }
+
+    function checkAdminSession() {
+      const loggedIn = sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+      document.getElementById('adminLoginGate').classList.toggle('hidden', loggedIn);
+      document.getElementById('adminApp').classList.toggle('hidden', !loggedIn);
+      if (loggedIn) renderAdminAll();
+    }
+
+    function switchAdminTab(tab) {
+      ['referrals', 'submissions', 'tasks', 'withdrawals', 'members', 'settings'].forEach((t) => {
+        document.getElementById(`atab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.atab-btn').forEach((btn) => {
+        const active = btn.dataset.atab === tab;
+        btn.className = `atab-btn px-4 py-2 rounded-xl text-xs font-extrabold ${active ? 'bg-brand text-white' : 'bg-white border border-orange-200 text-slate-700'}`;
+      });
+    }
+
+    function renderAdminAll() {
+      const store = getStore();
+      const reqTasks = Number(store.settings?.referral_required_tasks || 5);
+      const rewardAmt = Number(store.settings?.referral_reward_amount || 40);
+
+      document.getElementById('admTotalMembers').textContent = store.members.length;
+      document.getElementById('admPendingSubs').textContent = store.submissions.filter((s) => s.status === 'pending').length;
+      document.getElementById('admPendingWithdrawals').textContent = store.withdrawals.filter((w) => w.status === 'pending').length;
+      document.getElementById('admActiveRefCodes').textContent = store.members.length + SPECIAL_REFERRAL_CODES.length;
+
+      const mahi24Count = store.members.filter((m) => m.referred_by_code === 'MAHI_24').length;
+      document.getElementById('mahi24Stats').textContent = `Used by: ${mahi24Count} members`;
+
+      // Referral Codes Table (All unique member codes)
+      document.getElementById('referralCodesTableBody').innerHTML = store.members.length
+        ? store.members.map((m) => {
+          const referrer = store.members.find((u) => u.id === m.referred_by_id);
+          const refSource = referrer ? `${referrer.full_name} (${m.referred_by_code})` : (m.referred_by_code || 'Direct');
+          return `
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-slate-900">${m.full_name} <span class="text-slate-400">(@${m.username})</span></td>
+              <td class="py-2.5 pr-3 font-extrabold text-brand">${m.referral_code}</td>
+              <td class="py-2.5 pr-3 text-slate-700">${refSource}</td>
+              <td class="py-2.5 pr-3 font-bold">${m.total_approved_tasks}/${reqTasks}</td>
+              <td class="py-2.5 pr-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.referral_reward_claimed ? 'bg-green-100 text-green-700' : 'bg-brand-soft text-brand'}">
+                  ${m.referral_reward_claimed ? `৳${rewardAmt} Credited` : 'Pending'}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('')
+        : '<tr><td colspan="5" class="py-4 text-center text-slate-400">এখনো কোনো মেম্বার রেজিস্ট্রেশন করেনি।</td></tr>';
+
+      // Submissions
+      document.getElementById('adminSubmissionsList').innerHTML = store.submissions.length
+        ? store.submissions.map((s) => `
+          <div class="p-3.5 rounded-xl border border-orange-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p class="font-extrabold text-slate-900">${s.task_title} • <span class="text-brand">৳${Number(s.reward_amount).toFixed(2)}</span></p>
+              <p class="text-slate-600">Member: <b>${s.user_name}</b> (@${s.username}) • Status: <b>${s.status}</b></p>
+              ${s.note ? `<p class="text-slate-500">Note: ${s.note}</p>` : ''}
+              ${s.screenshot_data ? `<a href="${s.screenshot_data}" target="_blank" class="inline-block text-brand font-bold underline">View Screenshot ↗</a>` : ''}
+            </div>
+            ${s.status === 'pending' ? `
+              <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="reviewSubmission(${s.id}, 'approved')" class="btn-primary px-3.5 py-2 rounded-xl font-bold">Approve</button>
+                <button type="button" onclick="reviewSubmission(${s.id}, 'rejected')" class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 font-bold">Reject</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো টাস্ক সাবমিশন নেই।</p>';
+
+      // Tasks
+      document.getElementById('adminTasksList').innerHTML = store.tasks.length
+        ? store.tasks.map((t) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">[${t.platform_name}] ${t.title} — <span class="text-brand">৳${Number(t.reward_amount).toFixed(2)}</span></p>
+              <p class="text-slate-500 truncate max-w-md">${t.task_link}</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="toggleTaskActive(${t.id})" class="px-2.5 py-1.5 rounded-lg bg-brand-soft text-brand font-bold">${t.is_active ? 'Active' : 'Paused'}</button>
+              <button type="button" onclick="deleteTask(${t.id})" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Delete</button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো কাজ তৈরি করা হয়নি।</p>';
+
+      // Withdrawals
+      document.getElementById('adminWithdrawalsList').innerHTML = store.withdrawals.length
+        ? store.withdrawals.map((w) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">৳${Number(w.amount).toFixed(2)} • ${w.payment_method} (${w.account_number})</p>
+              <p class="text-slate-500">User: ${w.user_name} (@${w.username}) • Status: <b>${w.status}</b></p>
+            </div>
+            ${w.status === 'pending' ? `
+              <div class="flex gap-1.5">
+                <button type="button" onclick="updateWithdrawal(${w.id}, 'paid')" class="btn-primary px-3 py-1.5 rounded-lg font-bold">Mark Paid</button>
+                <button type="button" onclick="updateWithdrawal(${w.id}, 'rejected')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 font-bold">Reject</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো উইথড্রয়াল রিকোয়েস্ট নেই।</p>';
+
+      // Members
+      document.getElementById('adminMembersList').innerHTML = store.members.length
+        ? store.members.map((m) => `
+          <div class="p-3 rounded-xl border border-orange-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900">${m.full_name} (@${m.username}) • Code: <span class="text-brand">${m.referral_code}</span></p>
+              <p class="text-slate-500">Available: ৳${Number(m.available_balance).toFixed(2)} | Pending: ৳${Number(m.pending_balance).toFixed(2)} | Tasks: ${m.total_approved_tasks}</p>
+            </div>
+            <button type="button" onclick="toggleMemberStatus(${m.id})" class="px-3 py-1.5 rounded-lg bg-brand-soft text-brand font-bold">${m.account_status}</button>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">কোনো মেম্বার নেই।</p>';
+
+      // Platform Rates
+      document.getElementById('adminRatesList').innerHTML = store.platforms.map((p) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-brand-soft/60">
+          <span class="font-bold text-slate-800">${p.name}</span>
+          <div class="flex items-center gap-2">
+            <input type="number" step="0.5" min="0" id="rate-${p.id}" value="${p.rate}" class="w-20 rounded-lg border border-orange-200 bg-white px-2 py-1 font-bold" />
+            <button type="button" onclick="savePlatformRate(${p.id})" class="btn-primary px-3 py-1 rounded-lg font-bold">Save</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reviewSubmission(subId, decision) {
+      const store = getStore();
+      const sub = store.submissions.find((s) => s.id === subId);
+      if (!sub || sub.status !== 'pending') return;
+      const member = store.members.find((m) => m.id === sub.user_id);
+      if (!member) return;
+
+      sub.status = decision;
+      const reward = Number(sub.reward_amount);
+      member.pending_balance = Math.max(0, Number(member.pending_balance) - reward);
+
+      if (decision === 'approved' && !sub.reward_credited) {
+        sub.reward_credited = true;
+        member.available_balance = Number(member.available_balance) + reward;
+        member.total_earnings = Number(member.total_earnings) + reward;
+        member.total_approved_tasks = Number(member.total_approved_tasks) + 1;
+
+        store.transactions.unshift({
+          id: Date.now(),
+          user_id: member.id,
+          type: 'task_reward',
+          amount: reward,
+          status: 'approved',
+          description: `Task Approved: ${sub.task_title}`,
+          created_at: new Date().toISOString()
+        });
+
+        // Check 5 approved tasks => ৳40 referral bonus to referrer
+        const reqTasks = Number(store.settings?.referral_required_tasks || 5);
+        const refBonus = Number(store.settings?.referral_reward_amount || 40);
+        if (member.total_approved_tasks >= reqTasks && !member.referral_reward_claimed) {
+          member.referral_reward_claimed = true;
+          const referrer = store.members.find(
+            (u) => u.id === member.referred_by_id || (member.referred_by_code && u.referral_code === member.referred_by_code)
+          );
+          if (referrer) {
+            referrer.available_balance = Number(referrer.available_balance) + refBonus;
+            referrer.total_earnings = Number(referrer.total_earnings) + refBonus;
+            store.transactions.unshift({
+              id: Date.now() + 2,
+              user_id: referrer.id,
+              type: 'referral_bonus',
+              amount: refBonus,
+              status: 'approved',
+              description: `Referral ৳${refBonus} bonus (${member.username} completed ${reqTasks} tasks)`,
+              created_at: new Date().toISOString()
+            });
+          }
+        }
+      }
+
+      saveStore(store);
+      showToast(`Submission ${decision}`);
+      renderAdminAll();
+    }
+
+    function createTask(e) {
+      e.preventDefault();
+      const store = getStore();
+      store.tasks.unshift({
+        id: Date.now(),
+        platform_name: document.getElementById('taskPlatform').value,
+        title: document.getElementById('taskTitle').value.trim(),
+        reward_amount: Number(document.getElementById('taskReward').value),
+        task_link: document.getElementById('taskLink').value.trim(),
+        instructions: document.getElementById('taskInstructions').value.trim(),
+        is_active: true
+      });
+      saveStore(store);
+      e.target.reset();
+      showToast('নতুন কাজ যুক্ত হয়েছে');
+      renderAdminAll();
+    }
+
+    function toggleTaskActive(taskId) {
+      const store = getStore();
+      const t = store.tasks.find((x) => x.id === taskId);
+      if (t) {
+        t.is_active = !t.is_active;
+        saveStore(store);
+        renderAdminAll();
+      }
+    }
+
+    function deleteTask(taskId) {
+      const store = getStore();
+      store.tasks = store.tasks.filter((x) => x.id !== taskId);
+      saveStore(store);
+      showToast('কাজ মুছে ফেলা হয়েছে');
+      renderAdminAll();
+    }
+
+    function updateWithdrawal(wdId, status) {
+      const store = getStore();
+      const wd = store.withdrawals.find((w) => w.id === wdId);
+      if (!wd || wd.status !== 'pending') return;
+      const member = store.members.find((m) => m.id === wd.user_id);
+
+      wd.status = status;
+      if (member) {
+        member.reserved_balance = Math.max(0, Number(member.reserved_balance) - Number(wd.amount));
+        if (status === 'paid') {
+          member.total_spend = Number(member.total_spend) + Number(wd.amount);
+          member.total_orders = Number(member.total_orders) + 1;
+        } else if (status === 'rejected') {
+          member.available_balance = Number(member.available_balance) + Number(wd.amount);
+        }
+      }
+
+      saveStore(store);
+      showToast(`Withdrawal marked as ${status}`);
+      renderAdminAll();
+    }
+
+    function toggleMemberStatus(memberId) {
+      const store = getStore();
+      const m = store.members.find((u) => u.id === memberId);
+      if (m) {
+        m.account_status = m.account_status === 'active' ? 'suspended' : 'active';
+        saveStore(store);
+        renderAdminAll();
+      }
+    }
+
+    function addNotice(e) {
+      e.preventDefault();
+      const store = getStore();
+      store.notices.unshift({
+        id: Date.now(),
+        title: document.getElementById('noticeTitle').value.trim(),
+        content: document.getElementById('noticeContent').value.trim(),
+        is_active: true
+      });
+      saveStore(store);
+      e.target.reset();
+      showToast('নোটিশ প্রকাশিত হয়েছে');
+      renderAdminAll();
+    }
+
+    function savePlatformRate(platformId) {
+      const store = getStore();
+      const p = store.platforms.find((x) => x.id === platformId);
+      const val = Number(document.getElementById(`rate-${platformId}`).value);
+      if (p && !Number.isNaN(val)) {
+        p.rate = val;
+        saveStore(store);
+        showToast(`${p.name} রেট আপডেট হয়েছে`);
+        renderAdminAll();
+      }
+    }
+
+    checkAdminSession();
+  </script>
+</body>
+              </html>
