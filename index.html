@@ -132,8 +132,8 @@
           <p id="pubRefRuleText" class="text-2xl font-extrabold text-brand mt-1">5 = ৳40</p>
         </div>
         <div class="card-surface p-4">
-          <p class="text-xs text-slate-500">Special Ref Code</p>
-          <p class="text-2xl font-extrabold text-slate-900 mt-1">MAHI_24</p>
+          <p class="text-xs text-slate-500">Referral Program</p>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">Active</p>
         </div>
       </div>
 
@@ -224,7 +224,7 @@
               <label class="block font-bold text-slate-800">Referral Code</label>
               <span id="autoRefBadge" class="hidden px-2 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold">Auto Filled</span>
             </div>
-            <input id="regReferral" type="text" placeholder="যেমন: MAHI_24 বা বন্ধুর কোড"
+            <input id="regReferral" type="text" placeholder="বন্ধুর রেফারেল কোড লিখুন"
               class="w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-semibold uppercase focus:border-brand focus:outline-none" />
           </div>
           <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-extrabold">নতুন অ্যাকাউন্ট তৈরি করুন</button>
@@ -465,9 +465,20 @@
       </div>
 
       <div id="asub-members" class="hidden card-surface p-5 space-y-4 text-xs">
-        <div>
-          <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের টাকা, ইউজার আইডি ও রেফারেল তথ্য</h2>
-          <p class="text-slate-500">প্রতিটি মেম্বারের User ID / Username, নাম, রেফারেল কোড ও ব্যালেন্স নিচে দেখানো হয়েছে।</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">মেম্বারদের টাকা, ইউজার আইডি ও রেফারেল তথ্য</h2>
+            <p class="text-slate-500">User ID (যেমন: IT-100001) অথবা Username (যেমন: @member_1) দিয়ে সার্চ করুন।</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="memberSearchInput" type="text" oninput="renderEverything()"
+              placeholder="Search User ID or username..."
+              class="w-full sm:w-64 rounded-xl border border-orange-200 bg-brand-soft/50 px-3.5 py-2 text-xs font-semibold text-slate-800 focus:border-brand focus:bg-white focus:outline-none" />
+            <button type="button" onclick="clearMemberSearch()"
+              class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 shrink-0">
+              Clear
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -535,9 +546,28 @@
   <script>
     const STORAGE_KEY = 'income_tasks_shared_store_v1';
     const SESSION_KEY = 'income_tasks_active_member_id';
+    const PRIVATE_ADMIN_IDS = ['MAHI@21#'];
     const SPECIAL_REFERRAL_CODES = ['MAHI_24'];
     const REFERRAL_REQUIRED_TASKS = 5;
     const REFERRAL_REWARD_AMOUNT = 40;
+
+    let selectedPlatform = 'ALL';
+
+    function isHiddenFromPublic(value) {
+      if (!value) return false;
+      const clean = String(value).trim().toUpperCase();
+      return PRIVATE_ADMIN_IDS.some((id) => clean.includes(id.toUpperCase()));
+    }
+
+    function sanitizePublicText(text) {
+      if (!text) return '';
+      let out = String(text);
+      PRIVATE_ADMIN_IDS.forEach((id) => {
+        const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp(escaped, 'gi'), '');
+      });
+      return out.trim();
+    }
 
     const PLATFORM_ICONS = {
       TikTok: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
@@ -546,8 +576,6 @@
       YouTube: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
       Telegram: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="#FF6B00"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>`
     };
-
-    let selectedPlatform = 'ALL';
 
     function getStore() {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -721,8 +749,8 @@
       const task = store.tasks.find((t) => t.id === taskId);
       if (!task) return;
       document.getElementById('proofTaskId').value = task.id;
-      document.getElementById('modalTaskTitle').textContent = task.title;
-      document.getElementById('modalTaskInstructions').textContent = task.instructions;
+      document.getElementById('modalTaskTitle').textContent = sanitizePublicText(task.title);
+      document.getElementById('modalTaskInstructions').textContent = sanitizePublicText(task.instructions);
       document.getElementById('modalTaskLink').href = task.task_link;
       document.getElementById('proofFile').value = '';
       document.getElementById('proofNote').value = '';
@@ -852,6 +880,12 @@
         const active = btn.dataset.asub === tab;
         btn.className = `asub-btn px-4 py-2 rounded-xl text-xs font-extrabold ${active ? 'bg-brand text-white' : 'bg-white border border-orange-200 text-slate-700'}`;
       });
+    }
+
+    function clearMemberSearch() {
+      const input = document.getElementById('memberSearchInput');
+      if (input) input.value = '';
+      renderEverything();
     }
 
     function addSampleMember() {
@@ -1017,14 +1051,16 @@
     function renderEverything() {
       const store = getStore();
       const activeTasks = (store.tasks || []).filter((t) => t.is_active !== false);
+      const publicTasks = activeTasks.filter((t) => !isHiddenFromPublic(t.title) && !isHiddenFromPublic(t.instructions) && !isHiddenFromPublic(t.task_link));
       const members = store.members || [];
+      const publicMembers = members.filter((m) => !isHiddenFromPublic(m.member_code) && !isHiddenFromPublic(m.username) && !isHiddenFromPublic(m.referral_code));
       const withdrawals = store.withdrawals || [];
       const submissions = store.submissions || [];
-      const notices = (store.notices || []).filter((n) => n.is_active !== false);
+      const notices = (store.notices || []).filter((n) => n.is_active !== false && !isHiddenFromPublic(n.title) && !isHiddenFromPublic(n.content));
       const platforms = store.platforms || [];
 
-      document.getElementById('pubActiveTasksCount').textContent = activeTasks.length;
-      document.getElementById('pubMembersCount').textContent = members.length;
+      document.getElementById('pubActiveTasksCount').textContent = publicTasks.length;
+      document.getElementById('pubMembersCount').textContent = publicMembers.length;
       document.getElementById('pubRefRuleText').textContent = `${store.settings?.referral_required_tasks || 5} = ৳${store.settings?.referral_reward_amount || 40}`;
 
       document.getElementById('pubPlatformsGrid').innerHTML = platforms.map((p) => `
@@ -1040,14 +1076,14 @@
       document.getElementById('pubNoticesList').innerHTML = notices.length
         ? notices.map((n) => `
           <div class="p-3 rounded-xl bg-brand-soft/60 border border-orange-100">
-            <p class="font-extrabold text-slate-900">${n.title}</p>
-            <p class="text-slate-600 mt-0.5">${n.content}</p>
+            <p class="font-extrabold text-slate-900">${sanitizePublicText(n.title)}</p>
+            <p class="text-slate-600 mt-0.5">${sanitizePublicText(n.content)}</p>
           </div>
         `).join('')
         : '<p class="text-slate-400">কোনো নোটিশ নেই।</p>';
 
-      document.getElementById('pubTasksGrid').innerHTML = activeTasks.length
-        ? activeTasks.map((t) => `
+      document.getElementById('pubTasksGrid').innerHTML = publicTasks.length
+        ? publicTasks.map((t) => `
           <div class="card-surface p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -1057,8 +1093,8 @@
                 </span>
                 <span class="text-sm font-extrabold text-brand">৳${Number(t.reward_amount).toFixed(2)}</span>
               </div>
-              <h3 class="font-extrabold text-sm text-slate-900 mt-2">${t.title}</h3>
-              <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${t.instructions}</p>
+              <h3 class="font-extrabold text-sm text-slate-900 mt-2">${sanitizePublicText(t.title)}</h3>
+              <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${sanitizePublicText(t.instructions)}</p>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-orange-50 text-xs">
               <a href="${t.task_link}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand underline">Task Link ↗</a>
@@ -1166,8 +1202,17 @@
         `).join('')
         : '<p class="text-slate-400">কোনো কাজ অ্যাড করা হয়নি।</p>';
 
-      document.getElementById('admMembersTableBody').innerHTML = members.length
-        ? members.map((m) => `
+      const searchQuery = (document.getElementById('memberSearchInput')?.value || '').trim().toLowerCase().replace(/^@/, '');
+      const filteredMembers = searchQuery
+        ? members.filter((m) =>
+            String(m.member_code || '').toLowerCase().includes(searchQuery) ||
+            String(m.username || '').toLowerCase().includes(searchQuery) ||
+            String(m.id || '').toLowerCase().includes(searchQuery)
+          )
+        : members;
+
+      document.getElementById('admMembersTableBody').innerHTML = filteredMembers.length
+        ? filteredMembers.map((m) => `
           <tr>
             <td class="py-2.5 pr-3 font-extrabold text-slate-900">${m.member_code} <span class="text-brand">(@${m.username})</span></td>
             <td class="py-2.5 pr-3 text-slate-800">${m.full_name}</td>
@@ -1182,7 +1227,7 @@
             </td>
           </tr>
         `).join('')
-        : '<tr><td colspan="6" class="py-4 text-center text-slate-400">কোনো মেম্বার পাওয়া যায়নি।</td></tr>';
+        : `<tr><td colspan="6" class="py-4 text-center text-slate-400">${searchQuery ? `"${searchQuery}" এর সাথে মিলে এমন কোনো মেম্বার পাওয়া যায়নি।` : 'কোনো মেম্বার পাওয়া যায়নি।'}</td></tr>`;
 
       document.getElementById('admWithdrawalsBox').innerHTML = withdrawals.length
         ? withdrawals.map((w) => `
@@ -1223,7 +1268,7 @@
     (function boot() {
       const params = new URLSearchParams(window.location.search);
       const refCode = params.get('ref');
-      if (refCode) {
+      if (refCode && !isHiddenFromPublic(refCode)) {
         document.getElementById('regReferral').value = refCode.trim().toUpperCase();
         document.getElementById('autoRefBadge')?.classList.remove('hidden');
         switchWorkspace('member', 'register');
@@ -1233,4 +1278,4 @@
     })();
   </script>
 </body>
-  </html>
+            </html>
